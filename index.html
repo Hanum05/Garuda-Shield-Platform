@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARUDA SHIELD - Integrated AI-Based Drug Risk Prevention Ecosystem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#faf9fe',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            500: '#a855f7', // Amethyst Purple
+                            600: '#9333ea',
+                            800: '#6b21a8',
+                            950: '#2e1065',
+                        },
+                        accent: {
+                            500: '#0d9488', // Healthy Teal for balance and recovery
+                            600: '#0f766e',
+                        },
+                        danger: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf9fe;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(147, 51, 234, 0.08);
+        }
+        .glow-purple {
+            box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.15);
+        }
+    </style>
+</head>
+<body class="text-slate-700 min-h-screen selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- Mandatory Entry Gate Registration Modal -->
+    <div id="entry-gate-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-950/40 backdrop-blur-md">
+        <div class="glass-card max-w-lg w-full p-6 sm:p-8 rounded-3xl border border-brand-200/50 space-y-6 glow-purple text-center relative overflow-hidden bg-white/95">
+            <div class="absolute inset-0 bg-gradient-to-tr from-brand-100/30 via-transparent to-accent-100/20"></div>
+            
+            <div class="relative z-10 space-y-4">
+                <div class="mx-auto w-16 h-16 bg-gradient-to-tr from-brand-600 to-accent-500 rounded-2xl flex items-center justify-center shadow-lg animate-pulse">
+                    <i data-lucide="shield-alert" class="w-8 h-8 text-white"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black uppercase tracking-wider text-brand-950">GARUDA SHIELD PORTAL</h2>
+                    <p class="text-xs text-brand-600 mt-1 uppercase tracking-widest font-bold">Verifikasi Identitas Siswa & Mitra Sekolah Terintegrasi</p>
+                </div>
+                
+                <p class="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
+                    Selamat datang di ekosistem proteksi dini pemuda nasional. Silakan lengkapi otentikasi di bawah ini untuk mensinkronisasikan profil Anda dengan jaringan sekolah mitra BNN.
+                </p>
+
+                <form id="entry-gate-form" onsubmit="handleRegistration(event)" class="space-y-4 text-left pt-2">
+                    <div>
+                        <label class="block text-[10px] font-black text-brand-800 uppercase tracking-widest mb-1">Nama Lengkap / Alias</label>
+                        <input type="text" id="reg-name" required placeholder="Contoh: Ksatria Wijaya" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="col-span-2">
+                            <label class="block text-[10px] font-black text-brand-800 uppercase tracking-widest mb-1">Asal Sekolah / Universitas</label>
+                            <input type="text" id="reg-school" required placeholder="Contoh: SMAN 1 Jakarta" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-brand-800 uppercase tracking-widest mb-1">Usia (Tahun)</label>
+                            <input type="number" id="reg-age" required min="10" max="30" placeholder="17" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2 pt-2">
+                        <input type="checkbox" required class="mt-0.5 rounded border-brand-200 text-brand-600 focus:ring-brand-500">
+                        <p class="text-[10px] text-slate-500 leading-normal">Saya menyetujui data pribadi diproses secara rahasia guna kepentingan edukasi preventif & skrining Garuda Shield.</p>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white font-black uppercase text-xs tracking-widest py-3.5 rounded-xl transition-all shadow-md">
+                        Masuk Ekosistem Proteksi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-brand-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-brand-600 to-accent-500 text-white p-2.5 rounded-xl shadow-md">
+                    <i data-lucide="shield-alert" class="w-6 h-6 animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="font-black text-xl tracking-wider text-brand-950 uppercase flex items-center gap-1.5">
+                        GARUDA<span class="text-brand-600">SHIELD</span>
+                    </span>
+                    <p class="text-[9px] text-brand-500 uppercase tracking-widest font-bold leading-none">Integrated Anti-Drug Ecosystem</p>
+                </div>
+            </div>
+
+            <nav class="hidden xl:flex space-x-5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                <a href="#beranda" class="hover:text-brand-600 transition-colors">Beranda</a>
+                <a href="#edukasi-pencegahan" class="hover:text-brand-600 transition-colors">Edukasi</a>
+                <a href="#screening" class="hover:text-brand-600 transition-colors">1. Garuda Screen</a>
+                <a href="#counselor" class="hover:text-brand-600 transition-colors">2. AI Counselor</a>
+                <a href="#simulator" class="hover:text-brand-600 transition-colors">3. Future Me</a>
+                <a href="#quest" class="hover:text-brand-600 transition-colors">4. Garuda Quest</a>
+                <a href="#recovery" class="hover:text-brand-600 transition-colors">5. Recovery</a>
+                <a href="#community" class="hover:text-brand-600 transition-colors">6. Community</a>
+                <a href="#defense-network" class="hover:text-brand-600 transition-colors bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100">7. Defense Network</a>
+                <a href="#brain-help" class="hover:text-brand-600 transition-colors bg-brand-100/50 px-3 py-1.5 rounded-lg border border-brand-200 text-brand-800">8. Brain & Help</a>
+            </nav>
+
+            <div class="hidden sm:flex items-center space-x-2 bg-accent-500/10 border border-accent-500/20 px-3.5 py-1.5 rounded-full">
+                <span class="w-2 h-2 bg-accent-500 rounded-full animate-ping"></span>
+                <span id="registered-user-badge" class="text-[9px] text-accent-600 font-extrabold uppercase tracking-widest">Otentikasi Diperlukan...</span>
+            </div>
+
+            <button id="mobile-menu-btn" class="xl:hidden text-slate-500 hover:text-brand-600 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden border-t border-brand-100 bg-white px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">Beranda</a>
+            <a href="#edukasi-pencegahan" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">Edukasi</a>
+            <a href="#screening" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">1. Garuda Screen</a>
+            <a href="#counselor" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">2. AI Counselor</a>
+            <a href="#simulator" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">3. Future Me</a>
+            <a href="#quest" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">4. Garuda Quest</a>
+            <a href="#recovery" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">5. Recovery Companion</a>
+            <a href="#community" class="block px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-brand-50 font-semibold">6. Community Shield</a>
+            <a href="#defense-network" class="block px-3 py-2.5 rounded-lg text-sm text-brand-700 bg-brand-50 border border-brand-200 font-semibold">7. Garuda Defense Network</a>
+            <a href="#brain-help" class="block px-3 py-2.5 rounded-lg text-sm text-brand-800 bg-brand-100 border border-brand-300 font-bold">8. Brain & Help Portal</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+
+        <!-- Hero Section & Ir. Soekarno Quote -->
+        <section id="beranda" class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-brand-50 via-white to-brand-50/50">
+            <div class="absolute inset-0">
+                <div class="absolute w-[400px] h-[400px] bg-brand-200/30 rounded-full blur-[100px] -top-10 -left-10"></div>
+                <div class="absolute w-[400px] h-[400px] bg-accent-100/20 rounded-full blur-[100px] bottom-10 right-10"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Core Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <span class="inline-flex items-center space-x-1.5 bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-accent-500"></i>
+                            <span id="welcome-user-text">Sistem Proteksi Adiksi AI Terintegrasi Nasional</span>
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none text-slate-900 uppercase">
+                            Lindungi Generasi Muda Dari Jerat <span class="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">ADIKSI NARKOBA</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Ekosistem digital berbasis kecerdasan buatan terpadu untuk mendeteksi dini kerentanan, memproyeksikan indeks risiko masa depan, menguatkan penyembuhan mandiri, dan membangun benteng pertahanan sosial remaja menuju <strong>Indonesia Emas 2045</strong> yang sehat dan merdeka dari narkoba.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#screening" class="w-full sm:w-auto text-center bg-brand-600 hover:bg-brand-700 text-white font-black uppercase text-xs tracking-wider px-8 py-4 rounded-xl shadow-lg transition-all duration-300">
+                                Mulai Skrining 10 Tahap
+                            </a>
+                            <a href="#quest" class="w-full sm:w-auto text-center border border-brand-200 bg-white hover:bg-brand-50 text-brand-700 font-black uppercase text-xs tracking-wider px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                                <i data-lucide="gamepad-2" class="w-4 h-4 text-brand-500"></i> Garuda Quest
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual Panel (Ir. Soekarno Quote & Active Partner schools) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Ir Soekarno Quote Card -->
+                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-brand-500 relative overflow-hidden shadow-md bg-white">
+                            <i data-lucide="quote" class="w-10 h-10 text-brand-500/10 absolute top-4 right-4"></i>
+                            
+                            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed font-semibold">
+                                "Beri aku 1.000 orang tua, niscaya akan kucabut Semeru dari akarnya. Beri aku 10 pemuda, niscaya akan kuguncangkan dunia!"
+                            </p>
+                            <div class="mt-4 flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gradient-to-tr from-brand-600 to-accent-500 rounded-full flex items-center justify-center text-white font-black text-xs shadow">
+                                    IS
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-black uppercase tracking-wider text-brand-950">Ir. Soekarno</h4>
+                                    <p class="text-[9px] text-slate-500">Proklamator & Presiden RI Pertama</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Security Stats Node -->
+                        <div class="glass-card rounded-2xl p-4 border border-brand-100 flex items-center justify-between text-xs sm:text-sm bg-white">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-accent-500/10 text-accent-600 p-2.5 rounded-xl">
+                                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Aliansi Sekolah & Kampus Aktif</h4>
+                                    <p class="text-[10px] text-slate-500">Terbimbing oleh Deputi Pencegahan BNN R.I.</p>
+                                </div>
+                            </div>
+                            <span class="bg-accent-500/10 border border-accent-500/20 text-accent-700 font-black text-xs px-3 py-1 rounded-full">
+                                142 Sekolah
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Edukasi Pencegahan Komprehensif -->
+        <section id="edukasi-pencegahan" class="py-16 bg-white border-t border-brand-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        Sistem Pengetahuan Esensial
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">
+                        Klasifikasi & Detoksifikasi Informasi Narkoba
+                    </h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm leading-relaxed">
+                        Pahami bahaya nyata dari berbagai klasifikasi zat adiktif, dampaknya pada fungsi neurotransmiter otak, aspek pidana, serta metode asertif menolak godaan pergaulan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Class 1: Uppers -->
+                    <div class="glass-card rounded-2xl p-6 border border-brand-100 space-y-4 hover:border-brand-500/30 transition-all bg-white shadow-sm">
+                        <div class="bg-danger-500/10 text-danger-500 p-3 rounded-xl w-fit">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 uppercase">STIMULAN (Uppers)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Memaksa sistem saraf pusat bekerja sangat cepat. Menimbulkan euforia palsu berlebih, denyut jantung abnormal, kecemasan akut, delusi, paranoia parah, serta kehancuran psikologis permanen.
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded-lg text-[10px] space-y-1">
+                            <p class="font-bold text-slate-600">Contoh Populer:</p>
+                            <p class="text-slate-500 italic">Sabu-Sabu (Metamfetamin), Ekstasi (MDMA), Kokain.</p>
+                        </div>
+                    </div>
+
+                    <!-- Class 2: Downers -->
+                    <div class="glass-card rounded-2xl p-6 border border-brand-100 space-y-4 hover:border-brand-500/30 transition-all bg-white shadow-sm">
+                        <div class="bg-brand-500/10 text-brand-600 p-3 rounded-xl w-fit">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 uppercase">DEPRESAN (Downers)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Menekan kerja sistem saraf pusat, memperlambat kognitif dan kerja jantung. Menyebabkan mati rasa, kelumpuhan fungsi pernapasan, koma, hingga kematian fatal akibat takaran berlebih (overdose).
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded-lg text-[10px] space-y-1">
+                            <p class="font-bold text-slate-600">Contoh Populer:</p>
+                            <p class="text-slate-500 italic">Heroin/Putaw, Morfin, Pil Koplo, Benzodiazepin Tanpa Resep.</p>
+                        </div>
+                    </div>
+
+                    <!-- Class 3: Hallucinogens -->
+                    <div class="glass-card rounded-2xl p-6 border border-brand-100 space-y-4 hover:border-brand-500/30 transition-all bg-white shadow-sm">
+                        <div class="bg-accent-500/10 text-accent-600 p-3 rounded-xl w-fit">
+                            <i data-lucide="eye" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 uppercase">HALUSINOGEN (Hallucinogens)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Mendistorsi panca indera secara radikal. Mengakibatkan penderita melihat atau mendengar hal yang fiktif, memicu gangguan kecemasan kronis, kecenderungan depresi, serta psikosis permanen.
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded-lg text-[10px] space-y-1">
+                            <p class="font-bold text-slate-600">Contoh Populer:</p>
+                            <p class="text-slate-500 italic">Ganja (Kanabis), Jamur Sihir (Magic Mushroom), LSD.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MASIF & DETIL: 10 Langkah Pencegahan Komprehensif (3 Level Proteksi) -->
+                <div class="mt-16 border-t border-brand-100 pt-16">
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <span class="bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                            PANDUAN AKSI NYATA
+                        </span>
+                        <h3 class="text-2xl font-black text-brand-950 mt-4 uppercase">
+                            10 PROTOKOL TAKTIS PENCEGAHAN ADIKSI
+                        </h3>
+                        <p class="text-slate-500 mt-2 text-xs sm:text-sm">
+                            Gunakan navigasi di bawah untuk mempelajari 10 langkah nyata pencegahan narkoba yang dapat Anda terapkan langsung di level pribadi, keluarga, dan sosial.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Prevention Level Tabs -->
+                    <div class="flex justify-center space-x-2 sm:space-x-4 mb-8">
+                        <button onclick="switchPreventionTab('prev-dirisendiri')" id="btn-prev-dirisendiri" class="prev-tab-btn active px-4 py-2 rounded-xl bg-brand-600 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md">
+                            <i data-lucide="user" class="w-4 h-4"></i> Proteksi Diri (Personal)
+                        </button>
+                        <button onclick="switchPreventionTab('prev-keluarga')" id="btn-prev-keluarga" class="prev-tab-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 hover:bg-slate-200">
+                            <i data-lucide="home" class="w-4 h-4"></i> Proteksi Keluarga (Domestik)
+                        </button>
+                        <button onclick="switchPreventionTab('prev-sosial')" id="btn-prev-sosial" class="prev-tab-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 hover:bg-slate-200">
+                            <i data-lucide="users" class="w-4 h-4"></i> Proteksi Sekolah (Sosial)
+                        </button>
+                    </div>
+
+                    <!-- Prevention Content Blocks -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-brand-200 bg-white shadow-xl min-h-[400px]">
+                        
+                        <!-- LEVEL 1: PROTEKSI DIRI -->
+                        <div id="prev-dirisendiri" class="prev-content space-y-8">
+                            <div class="border-b border-brand-100 pb-4 flex items-center gap-3">
+                                <div class="bg-brand-500/10 text-brand-600 p-2.5 rounded-xl"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="font-black text-lg text-slate-900 uppercase">Level 1: Memperkokoh Benteng Perlindungan Diri</h4>
+                                    <p class="text-xs text-slate-500">Langkah strategis yang bertumpu pada kontrol internal, regulasi psikososial, dan literasi kognitif pribadi Anda.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Langkah 1 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">1</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Menguasai Seni Berkata "TIDAK" (Asertivitas Tingkat Tinggi)</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Asertivitas adalah kemampuan mengekspresikan diri tanpa bersikap agresif maupun pasrah. Jangan pernah menggunakan frasa bimbang seperti <em>"Mungkin nanti ya"</em> atau <em>"Gak dulu deh buat sekarang"</em>. Gunakan teknik <strong>"Broken Record"</strong> (Katakan tidak berulang-ulang dengan nada suara yang sama tenang dan tegas tanpa memberikan ruang tawar-menawar).
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Skenario Taktis:</strong> "Terima kasih atas tawarannya, tapi prinsip saya jelas: saya sama sekali tidak mengonsumsi obat-obatan atau alkohol."
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 2 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">2</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Membangun Koping Stres Alternatif yang Sehat</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Banyak remaja lari ke psikotropika karena menganggapnya sebagai jalan pintas penenang kecemasan (escape mechanism). Latih amigdala otak Anda untuk meredam stres secara biologis melalui aktivitas non-kimiawi: meditasi pernapasan lambat, olahraga kardio intensif yang memicu endorfin alami, atau menyalurkan emosi lewat tulisan kreatif (jurnalisme emosional).
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Nyata:</strong> Setiap kali merasa tertekan, gantilah kebiasaan melamun dengan berlari fisik selama 15 menit atau mandi air dingin.
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 3 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Seleksi Ketat "Circle" Pertemanan (Boundary Setting)</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Otak remaja memiliki tingkat plastisitas tinggi yang sangat sensitif terhadap pengaruh perilaku sosial (social modeling). Identifikasi tanda bahaya kelompok: jika lingkar pertemanan Anda kerap menormalisasi pelanggaran hukum atau meremehkan kesehatan mental, buatlah batasan jarak emosional dan fisik secara sadar tanpa ragu.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Nyata:</strong> Cari komunitas atau kelompok hobi formal di sekolah yang memiliki visi produktif, seperti OSIS, olahraga prestasi, atau klub sains.
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 4 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">4</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Dekonstruksi Mitos & Literasi Ilmiah Bahaya Zat</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Seringkali pengedar menggunakan narasi manipulatif seperti <em>"Obat ini bisa bikin fokus belajar"</em> atau <em>"Ganja organik itu herbal dan tidak merusak"</em>. Pahami fakta klinis bahwa zat sintetis merusak jalur dopaminergik secara permanen dan menyebabkan penurunan fungsi kognitif (IQ) hingga 8 poin secara ireversibel pada masa pubertas.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Nyata:</strong> Jangan pernah menelan obat atau suplemen apa pun tanpa resep resmi dokter atau izin resmi dari BPOM.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LEVEL 2: PROTEKSI KELUARGA -->
+                        <div id="prev-keluarga" class="prev-content hidden space-y-8">
+                            <div class="border-b border-brand-100 pb-4 flex items-center gap-3">
+                                <div class="bg-brand-500/10 text-brand-600 p-2.5 rounded-xl"><i data-lucide="home" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="font-black text-lg text-slate-900 uppercase">Level 2: Penguatan Ketahanan Lingkungan Domestik</h4>
+                                    <p class="text-xs text-slate-500">Langkah pencegahan di dalam rumah untuk menciptakan ruang aman psikologis bagi tumbuh kembang anak.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Langkah 5 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">5</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Membangun Budaya "Keterbukaan Emosional" Bebas Justifikasi</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Penyebab utama remaja menyembunyikan masalah pergaulan adalah ketakutan dihakimi atau dimarahi oleh orang tua. Keluarga harus menyediakan sesi bicara rutin minimal 15 menit setiap malam tanpa gawai, di mana anak dibiarkan meluapkan kegelisahan akademis maupun sosial tanpa mendapat sanksi verbal dari orang tua.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Prinsip Pengasuhan:</strong> Jadikan rumah sebagai "Safe Zone" utama tempat anak pulang mencari solusi, bukan tempat melarikan diri.
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 6 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">6</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Edukasi Risiko Narkoba Sejak Dini di Meja Makan</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Jangan menganggap topik narkoba tabu dibicarakan bersama keluarga. Lakukan diskusi terbuka di rumah mengenai fakta-fakta penyalahgunaan obat terlarang. Sampaikan dampak sosial, ekonomi, kesehatan, serta konsekuensi hukum pidana secara objektif tanpa bumbu menakut-nakuti yang fiktif, agar anak memahami batasan nyata.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Nyata:</strong> Bacakan berita/kasus penyalahgunaan narkoba di sekitar wilayah sebagai bahan evaluasi bersama secara bijak.
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 7 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">7</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Pengawasan Suasana Hati dan Deteksi Dini Pola Perilaku</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Orang tua harus peka terhadap perubahan drastis perilaku anak: kemunduran prestasi belajar tiba-tiba, perubahan siklus tidur yang ekstrem (tidak tidur malam tapi tidur sepanjang siang), pengurungan diri di kamar secara berlebihan, kemarahan tanpa sebab, serta pengeluaran uang saku yang tidak wajar.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Taktis:</strong> Jika menemukan gejala mencurigakan, lakukan pendekatan persuasif kasih sayang, hindari bentakan, dan bawa ke konseling profesional.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LEVEL 3: PROTEKSI SOSIAL -->
+                        <div id="prev-sosial" class="prev-content hidden space-y-8">
+                            <div class="border-b border-brand-100 pb-4 flex items-center gap-3">
+                                <div class="bg-brand-500/10 text-brand-600 p-2.5 rounded-xl"><i data-lucide="users" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="font-black text-lg text-slate-900 uppercase">Level 3: Jaringan Pengawas Sekolah & Sosial Kemasyarakatan</h4>
+                                    <p class="text-xs text-slate-500">Langkah taktis memobilisasi gerakan bersama di sekolah dan lingkungan tinggal untuk mendeteksi serta mempersempit ruang gerak pengedaran zat terlarang.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Langkah 8 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">8</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Mengaktifkan Jaringan Pengawas Sebaya Sekolah (Peer-to-Peer Patrol)</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Remaja cenderung 80% lebih terbuka bercerita masalah pribadinya kepada teman sebaya dibanding kepada guru atau orang tua. Sekolah wajib melatih kader perwakilan kelas untuk mengaktifkan kepekaan deteksi dini guna membantu merangkul kawan sekelas yang mulai menunjukkan tanda depresi sebelum mereka beralih ke zat terlarang.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Prinsip:</strong> Deteksi dini bukan berarti memusuhi, melainkan merangkul secara rahasia dan menyelamatkan nyawa kawan sebaya.
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 9 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">9</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Kampanye Digital Kreatif Pengikis Stigma Rehabilitasi</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Siswa di sekolah harus aktif meluruskan ketakutan keliru bahwa orang yang melapor kecanduan akan dimasukkan ke penjara. Sesuai UU No. 35/2009, rehabilitasi melalui IPWL dilindungi penuh secara medis dan hukum. Kampanyekan pentingnya deteksi dini sukarela melalui media sosial OSIS secara masif dan kreatif.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Nyata:</strong> Sebarkan pamflet digital mengenai alur rehabilitasi aman BNN di grup kelas masing-masing.
+                                    </div>
+                                </div>
+
+                                <!-- Langkah 10 -->
+                                <div class="space-y-2 border-l-4 border-brand-500 pl-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-600 text-white font-mono text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">10</span>
+                                        <h5 class="font-extrabold text-sm text-slate-800 uppercase">Kolaborasi Sekolah & Orang Tua Untuk Pengawasan "Blind-Spot"</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Sekolah harus menjalin kemitraan erat dengan komite orang tua murid guna memantau area rawan (*blind-spot*) di luar jam belajar: warung nongkrong di luar pagar sekolah, wilayah sekitar jembatan penyeberangan, serta kos-kosan liar. Adakan razia preventif berkala yang persuasif dan tawarkan bimbingan pemulihan.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded text-[10px] text-slate-600 italic">
+                                        <strong>Aksi Bersama:</strong> Sediakan kanal aduan tertutup yang aman bagi siswa untuk mengadukan indikasi transaksi luar sekolah tanpa rasa takut.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Legal Consequences & Prevention Tip -->
+                <div class="mt-8 bg-brand-50/50 rounded-2xl p-6 sm:p-8 border border-brand-100 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-slate-900 uppercase flex items-center gap-2">
+                            <i data-lucide="gavel" class="text-danger-500"></i>
+                            Konsekuensi Hukum UU No.35/2009
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Kepemilikan dan peredaran zat ilegal bukan sekadar menghancurkan kesehatan, namun dibayangi sanksi pidana kurungan berat. Penjara minimal 4 tahun hingga tuntutan mati siap menanti pelaku peredaran dan penyalahguna narkotika.
+                        </p>
+                        <div class="p-3 bg-danger-500/10 border-l-4 border-danger-500 text-[11px] text-danger-700 italic font-semibold">
+                            "Masa depan Anda terlampau indah. Catatan kelam pidana narkoba akan mematikan seluruh cita-cita karir Anda selamanya."
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-slate-900 uppercase flex items-center gap-2">
+                            <i data-lucide="shield" class="text-accent-500"></i>
+                            Keterampilan Asertif Menolak Narkoba
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Gunakan teknik penolakan asertif tiga langkah taktis saat Anda dihadapkan pada situasi mencurigakan oleh siapapun:
+                        </p>
+                        <ul class="text-[11px] text-slate-600 space-y-2">
+                            <li class="flex items-start gap-1.5"><i data-lucide="check" class="text-accent-500 w-3.5 h-3.5 mt-0.5"></i> <strong>Katakan TIDAK tegas:</strong> "Maaf, saya sama sekali tidak mengonsumsi barang seperti itu."</li>
+                            <li class="flex items-start gap-1.5"><i data-lucide="check" class="text-accent-500 w-3.5 h-3.5 mt-0.5"></i> <strong>Sajikan Alasan Kesehatan:</strong> "Saya fokus menjaga kebugaran tubuh karena ada latihan rutin sekolah."</li>
+                            <li class="flex items-start gap-1.5"><i data-lucide="check" class="text-accent-500 w-3.5 h-3.5 mt-0.5"></i> <strong>Tawarkan Alternatif Positif:</strong> "Ayo lebih baik kita olahraga futsal atau main game bareng saja."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 1 & 2: GARUDA SCREEN & NARCO-AI DETECTOR -->
+        <section id="screening" class="py-16 bg-brand-50/20 border-t border-brand-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 1 & 2 • PENAPISAN DINAMIS & PREDIKSI MASA DEPAN
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">
+                        GARUDA SCREEN (10 Parameter Analitik)
+                    </h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm">
+                        Instrumen penapisan psikometrik tingkat tinggi yang diperluas guna memetakan indeks kecanduan dan memproyeksikan kerentanan adiksi di masa depan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Wizard Forms: Garuda Screen Expanded (10 Questions) -->
+                    <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 border border-brand-200 shadow-xl bg-white">
+                        <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-100">
+                            <span class="text-xs font-extrabold text-slate-500">Pertanyaan <span id="form-step-num">1</span> dari 10</span>
+                            <div class="flex space-x-1" id="form-dots">
+                                <!-- Active and passive dots for 10 steps generated by JS -->
+                            </div>
+                        </div>
+
+                        <form id="screening-form" onsubmit="executeAdaptiveScreening(event)">
+                            <!-- Question 1: Nicotine/Alcohol usage (Gateway Drugs) -->
+                            <div id="q-step-1" class="form-step space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="coffee" class="text-brand-500 w-5 h-5"></i>
+                                    1. Penggunaan Zat Pembuka (Gateway Substances)
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Apakah Anda rutin mengonsumsi rokok, vape, atau minuman beralkohol dalam kehidupan sehari-hari?</label>
+                                <select id="scr-q1" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Sama Sekali Tidak Pernah</option>
+                                    <option value="50">Hanya Kadang-Kadang (Bila Nongkrong Saja)</option>
+                                    <option value="90">Sangat Rutin (Hampir Setiap Hari)</option>
+                                </select>
+                                <div class="pt-4 flex justify-end">
+                                    <button type="button" onclick="navigateStep(2)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl uppercase tracking-wider transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 2: Peer Influence offering unknown tablet -->
+                            <div id="q-step-2" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="users" class="text-brand-500 w-5 h-5"></i>
+                                    2. Respons Terhadap Tawaran Teman
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Bila teman akrab Anda menawari sebuah pil/obat penenang misterius secara gratis, bagaimana Anda meresponsnya?</label>
+                                <select id="scr-q2" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Menolak mentah-mentah dan menjauhi teman tersebut</option>
+                                    <option value="60">Ragu, namun mungkin mencoba jika dipaksa demi solidaritas</option>
+                                    <option value="95">Langsung menerima karena penasaran ingin merasakannya</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(1)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(3)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 3: Knowledge of Local Dealers / Access -->
+                            <div id="q-step-3" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="search" class="text-brand-500 w-5 h-5"></i>
+                                    3. Aksesabilitas Lingkungan Sekitar
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Seberapa mudahkah Anda mendapatkan informasi tempat pembelian, pengedar, atau barang ilegal tersebut di lingkungan tinggal/sekolah Anda?</label>
+                                <select id="scr-q3" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Sangat Sulit / Bersih total dari info tersebut</option>
+                                    <option value="50">Pernah mendengar selentingan ada yang menjual</option>
+                                    <option value="90">Sangat Mudah (Tahu persis siapa dan di mana mencarinya)</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(2)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(4)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 4: Family Transparency -->
+                            <div id="q-step-4" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="home" class="text-brand-500 w-5 h-5"></i>
+                                    4. Keterbukaan & Komunikasi Keluarga
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Seberapa sering Anda bercerita tentang masalah pribadi, kecemasan, atau kesulitan hidup Anda kepada orang tua/keluarga inti?</label>
+                                <select id="scr-q4" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Selalu Terbuka & mendapat dukungan penuh</option>
+                                    <option value="50">Jarang / Hanya bercerita masalah umum saja</option>
+                                    <option value="90">Sama sekali tertutup / Sering bertengkar (Broken Home)</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(3)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(5)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 5: Stress Coping Style -->
+                            <div id="q-step-5" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="smile" class="text-brand-500 w-5 h-5"></i>
+                                    5. Gaya Koping Stres Personal
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Bagaimanakah respons dominan Anda ketika mengalami kegagalan akademis atau patah hati?</label>
+                                <select id="scr-q5" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Melakukan Hobi Positif / Olahraga / Meditasi</option>
+                                    <option value="60">Mengurung diri di kamar & bermain game online seharian</option>
+                                    <option value="95">Mengkonsumsi obat tanpa resep dokter agar bisa tertidur tenang</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(4)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(6)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 6: Peer Group high risk activity -->
+                            <div id="q-step-6" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="users" class="text-brand-500 w-5 h-5"></i>
+                                    6. Perilaku Anggota Kelompok Nongkrong
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Apakah ada anggota lingkaran pertemanan terdekat Anda yang pernah berurusan dengan polisi / suka tawuran / menyalahgunakan pil?</label>
+                                <select id="scr-q6" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Tidak Ada Sama Sekali</option>
+                                    <option value="60">Ada yang Suka Merokok/Minum Alkohol tapi tidak Narkoba</option>
+                                    <option value="95">Ada yang Aktif Terjerat Ketergantungan Obat / Tawuran</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(5)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(7)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 7: Persistent Sadness/Anxiety -->
+                            <div id="q-step-7" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="frown" class="text-brand-500 w-5 h-5"></i>
+                                    7. Tingkat Keparahan Stres Mental
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Seberapa sering Anda merasakan sedih berkepanjangan, kosong, atau putus asa tanpa sebab dalam sebulan terakhir?</label>
+                                <select id="scr-q7" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Hampir tidak pernah</option>
+                                    <option value="50">Sering / Menggangu konsentrasi sekolah</option>
+                                    <option value="90">Sangat Sering hingga mengalami gangguan tidur kronis</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(6)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(8)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 8: Drug Harms Literacy -->
+                            <div id="q-step-8" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="book-open" class="text-brand-500 w-5 h-5"></i>
+                                    8. Pemahaman Risiko Zat Narkotika
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Sejauh mana pengetahuan Anda mengenai bahaya zat narkoba stimulan dan depresan bagi saraf otak?</label>
+                                <select id="scr-q8" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Sangat Paham (Tahu persis kerusakan neurobiologisnya)</option>
+                                    <option value="50">Tahu secara umum (Hanya tahu dilarang pemerintah saja)</option>
+                                    <option value="90">Minim sekali / Beranggapan zat tertentu aman dipakai</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(7)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(9)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 9: Assertive refusal confidence -->
+                            <div id="q-step-9" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="shield" class="text-brand-500 w-5 h-5"></i>
+                                    9. Keyakinan Berperilaku Asertif
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Seberapa yakinkah Anda sanggup menolak mentah-mentah jika seseorang yang Anda kagumi menawari narkoba?</label>
+                                <select id="scr-q9" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Sangat yakin & tidak akan sungkan sedikitpun</option>
+                                    <option value="50">Mungkin sungkan dan terpaksa berpura-pura menerima</option>
+                                    <option value="90">Tidak yakin sanggup menolak tawaran mereka</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(8)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="button" onclick="navigateStep(10)" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-5 py-2.5 rounded-xl transition-all">Lanjut</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 10: Environment Drug Busts near school/home -->
+                            <div id="q-step-10" class="form-step hidden space-y-4">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="alert-triangle" class="text-brand-500 w-5 h-5"></i>
+                                    10. Kasus Kejahatan di Sekitar Sekolah
+                                </h3>
+                                <label class="block text-xs text-slate-500 leading-relaxed">Seberapa sering Anda mendengar kabar operasi penangkapan pengedar atau penemuan kasus narkoba di daerah sekitar sekolah/rumah Anda?</label>
+                                <select id="scr-q10" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-800 text-xs focus:outline-none">
+                                    <option value="10">Sama sekali tidak pernah terdengar kasus</option>
+                                    <option value="50">Pernah sesekali mendengar kasus di berita setempat</option>
+                                    <option value="90">Sering terjadi penggerebekan di wilayah sekitar</option>
+                                </select>
+                                <div class="pt-4 flex justify-between">
+                                    <button type="button" onclick="navigateStep(9)" class="border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs px-5 py-2.5 rounded-xl transition-all">Kembali</button>
+                                    <button type="submit" class="bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white text-xs font-black px-6 py-3 rounded-xl uppercase tracking-widest shadow-md transition-all">
+                                        Analisis Risiko AI
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Real-time Interactive Screening Diagnostic -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="glass-card rounded-2xl p-6 border border-brand-200 text-center min-h-[350px] flex flex-col justify-center items-center bg-white shadow-md" id="screening-result-placeholder">
+                            <i data-lucide="shield-alert" class="w-16 h-16 text-slate-400 mb-4 animate-bounce"></i>
+                            <h3 class="text-xl font-bold text-slate-900 uppercase">Menunggu Analisis AI</h3>
+                            <p class="text-slate-500 text-xs mt-2 max-w-xs leading-relaxed">
+                                Selesaikan pengisian kuesioner komprehensif pada modul di samping untuk memulai kalkulasi cerdas dari <strong>GARUDA SCREEN</strong> dan <strong>NARCO-AI DETECTOR</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Interactive Result Panel (Initially Hidden) -->
+                        <div class="hidden glass-card rounded-2xl p-6 border border-brand-200 space-y-6 bg-white shadow-md" id="screening-result-panel">
+                            <div class="flex items-center space-x-3 pb-3 border-b border-brand-100">
+                                <div class="bg-brand-500 text-white p-2 rounded-xl">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold text-base text-slate-900 uppercase">Evaluasi Risiko Garuda Shield</h3>
+                            </div>
+
+                            <!-- Drug Vulnerability Score Gauges -->
+                            <div class="text-center space-y-2">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-slate-500">Drug Vulnerability Score (DVS)</span>
+                                <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                                    <!-- Dynamic SVG circle gauge -->
+                                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" stroke="rgba(168, 85, 247, 0.05)" stroke-width="8" fill="transparent"/>
+                                        <circle id="dvs-gauge-circle" cx="50" cy="50" r="40" stroke="#a855f7" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="125.6"/>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span id="dvs-score-text" class="text-3xl font-black text-slate-900">50</span>
+                                        <span id="dvs-category-badge" class="text-[8px] font-bold px-2 py-0.5 rounded-full text-white bg-brand-500 uppercase">Sedang</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Predictive Horizons (NARCO-AI DETECTOR) -->
+                            <div class="bg-brand-50 p-4 rounded-xl border border-brand-100 space-y-3">
+                                <h4 class="text-xs font-black text-brand-700 uppercase tracking-wider flex items-center gap-1">
+                                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                    NARCO-AI DETECTOR: Risk Prediction Index
+                                </h4>
+                                <div class="space-y-2 text-xs">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-slate-600">Kemungkinan Mencoba (Dalam 1 Tahun)</span>
+                                            <span id="pred-1y" class="font-bold text-brand-700">12%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                            <div id="bar-1y" class="bg-accent-500 h-full" style="width: 12%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-slate-600">Menjadi Pengguna Rutin (Dalam 3 Tahun)</span>
+                                            <span id="pred-3y" class="font-bold text-brand-700">25%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                            <div id="bar-3y" class="bg-brand-500 h-full" style="width: 25%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-slate-600">Mengalami Adiksi Parah (Dalam 5 Tahun)</span>
+                                            <span id="pred-5y" class="font-bold text-danger-500">45%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                            <div id="bar-5y" class="bg-danger-500 h-full" style="width: 45%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dominant Factors & Personal Advice -->
+                            <div class="space-y-2 text-xs">
+                                <p class="text-slate-600">
+                                    <strong class="text-slate-800">Faktor Risiko Dominan:</strong> 
+                                    <span id="res-dominant-factor" class="text-danger-500 font-bold">Tekanan Teman Sebaya & Isolasi Komunikasi Keluarga</span>
+                                </p>
+                                <div class="bg-brand-50 border-l-4 border-brand-500 p-3.5 rounded-r-xl">
+                                    <h5 class="font-bold text-slate-900 flex items-center gap-1">
+                                        <i data-lucide="shield" class="w-3.5 h-3.5 text-brand-500"></i>
+                                        Rekomendasi Rencana Aksi Personal
+                                    </h5>
+                                    <p id="res-action-plan" class="text-[11px] text-slate-600 leading-relaxed mt-1">
+                                        Lakukan penolakan asertif pada pergaulan toksik, hubungi kanal mentor di Community Shield, dan aktifkan fitur Recovery Companion harian Anda.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 3: AI COUNSELOR -->
+        <section id="counselor" class="py-16 bg-white border-t border-brand-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 3 • KONSELOR VIRTUAL ANTI-NARKOBA
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">AI COUNSELOR</h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm">
+                        Asisten konsultasi pintar 24 jam untuk berbagi cerita tanpa takut dihakimi, mempelajari strategi koping, dan mendapatkan rekomendasi pemulihan yang tepat sasaran.
+                    </p>
+                </div>
+
+                <!-- Chatbox Visual Interface -->
+                <div class="glass-card rounded-2xl border border-brand-200 overflow-hidden shadow-2xl flex flex-col h-[550px] bg-white">
+                    <!-- Chat Header -->
+                    <div class="bg-gradient-to-r from-brand-700 to-accent-600 p-4 flex items-center justify-between text-white">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 id="counselor-name-title" class="font-bold text-sm text-white">GARUDA SHIELD AI Counselor</h3>
+                                <p class="text-[10px] text-white/90 flex items-center gap-1">
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span>
+                                    Enkripsi Aman & Rahasia Terjaga
+                                </p>
+                            </div>
+                        </div>
+                        <span class="bg-white/10 border border-white/20 text-white text-[9px] font-black tracking-widest px-2.5 py-1 rounded-full uppercase">Shield Node</span>
+                    </div>
+
+                    <!-- Chat Body Message Board -->
+                    <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm bg-brand-50/20">
+                        <!-- Bot Message -->
+                        <div class="flex items-start space-x-3 max-w-[85%]">
+                            <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white flex-shrink-0 mt-0.5 shadow">
+                                <i data-lucide="bot" class="w-4 h-4"></i>
+                            </div>
+                            <div id="counselor-welcome-text" class="bg-white border border-brand-100 p-3.5 rounded-2xl rounded-tl-none text-slate-700 leading-relaxed shadow-sm">
+                                Halo sahabat! Saya adalah <strong>Garuda Shield AI Counselor</strong>. Di sini Anda bebas bercerita apa pun tentang tekanan pergaulan, rasa kesepian, masalah mental, atau ingin tahu cara mengatasi kecanduan. Identitas Anda aman terlindungi bersama kami. Bagaimana perasaan Anda hari ini?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Coping Helper Actions -->
+                    <div class="p-2 bg-slate-50 border-t border-brand-100 flex flex-wrap gap-2 justify-center">
+                        <button onclick="triggerQuickCoping('Bagaimana cara menolak ajakan teman menggunakan obat terlarang secara asertif?')" class="text-[10px] bg-white border border-brand-200 hover:bg-brand-50 text-slate-700 font-bold px-3 py-1.5 rounded-full transition-all">
+                            🎯 Cara Menolak Teman
+                        </button>
+                        <button onclick="triggerQuickCoping('Berikan saya teknik relaksasi koping saat merasa stres berat agar tidak lari ke narkoba')" class="text-[10px] bg-white border border-brand-200 hover:bg-brand-50 text-slate-700 font-bold px-3 py-1.5 rounded-full transition-all">
+                            🧘 Teknik Koping Stres
+                        </button>
+                        <button onclick="triggerQuickCoping('Apa bahaya utama dari penyalahgunaan sabu-sabu dan ganja bagi masa depan remaja?')" class="text-[10px] bg-white border border-brand-200 hover:bg-brand-50 text-slate-700 font-bold px-3 py-1.5 rounded-full transition-all">
+                            🚫 Bahaya Sabu & Ganja
+                        </button>
+                    </div>
+
+                    <!-- Chat Input Board -->
+                    <div class="p-4 bg-white border-t border-brand-100">
+                        <form id="chat-form" onsubmit="sendChatMessage(event)" class="flex space-x-2">
+                            <input type="text" id="chat-input" required placeholder="Ketik keluhan, perasaan, atau pertanyaan Anda di sini..." class="flex-1 bg-slate-50 border border-brand-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                            <button type="submit" class="bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white p-3.5 rounded-xl shadow-md transition-all flex items-center justify-center">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 4: FUTURE ME SIMULATOR (Highly Educational) -->
+        <section id="simulator" class="py-16 bg-brand-50/20 border-t border-brand-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 4 • SIMULASI DUA SCENARIO MASA DEPAN (KAYA EDUKASI)
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">FUTURE ME SIMULATOR</h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm font-semibold">
+                        Ketahui dampak ilmiah, neurobiologis, akademis, dan sosial dari keputusan yang diambil detik ini.
+                    </p>
+                </div>
+
+                <!-- Simulation Control Buttons -->
+                <div class="flex justify-center space-x-2 sm:space-x-4 mb-8 flex-wrap gap-y-2">
+                    <button onclick="switchSimulatorCategory('edu')" id="sim-btn-edu" class="sim-category-btn active px-4 py-2.5 rounded-xl bg-brand-600 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i> Pendidikan & Otak
+                    </button>
+                    <button onclick="switchSimulatorCategory('career')" id="sim-btn-career" class="sim-category-btn px-4 py-2.5 rounded-xl bg-white border border-brand-200 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i> Karir & Finansial
+                    </button>
+                    <button onclick="switchSimulatorCategory('health')" id="sim-btn-health" class="sim-category-btn px-4 py-2.5 rounded-xl bg-white border border-brand-200 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5">
+                        <i data-lucide="heart" class="w-4 h-4"></i> Kesehatan Fisik
+                    </button>
+                    <button onclick="switchSimulatorCategory('social')" id="sim-btn-social" class="sim-category-btn px-4 py-2.5 rounded-xl bg-white border border-brand-200 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5">
+                        <i data-lucide="users-2" class="w-4 h-4"></i> Relasi Sosial
+                    </button>
+                </div>
+
+                <!-- Dual Screen Simulation Columns -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Positive Timeline (Green Path) -->
+                    <div class="glass-card rounded-2xl border border-emerald-300 p-6 space-y-6 relative overflow-hidden bg-white shadow-md">
+                        <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-black uppercase px-4 py-1 rounded-bl-xl tracking-widest flex items-center gap-1">
+                            <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                            🟢 GARUDA EMAS
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-300 rounded-xl flex items-center justify-center text-emerald-600">
+                                <i data-lucide="smile" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-lg text-emerald-700">Jalur Hidup Bebas Narkoba</h3>
+                                <p class="text-xs text-slate-500">Pemeliharaan Potensi, Kognitif & Fungsi Saraf Optimal</p>
+                            </div>
+                        </div>
+
+                        <!-- Content Block -->
+                        <div class="space-y-4" id="sim-path-positive">
+                            <!-- Dynamic Content Loaded by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Negative Timeline (Red Path) -->
+                    <div class="glass-card rounded-2xl border border-danger-300 p-6 space-y-6 relative overflow-hidden bg-white shadow-md">
+                        <div class="absolute top-0 right-0 bg-danger-500 text-white text-[10px] font-black uppercase px-4 py-1 rounded-bl-xl tracking-widest flex items-center gap-1">
+                            <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                            🔴 ADIKSI NARKOTIKA
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-danger-500/10 border border-danger-300 rounded-xl flex items-center justify-center text-danger-600">
+                                <i data-lucide="frown" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-lg text-danger-600">Jalur Hidup Dengan Adiksi</h3>
+                                <p class="text-xs text-slate-500">Kemunduran Fungsi Otak & Keterbatasan Hak Hidup</p>
+                            </div>
+                        </div>
+
+                        <!-- Content Block -->
+                        <div class="space-y-4" id="sim-path-negative">
+                            <!-- Dynamic Content Loaded by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 5: GARUDA QUEST (20 Clinical/Social Scenarios) -->
+        <section id="quest" class="py-16 bg-white border-t border-brand-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 5 • GAME PETUALANGAN INTERAKTIF & STUDI KASUS (20 SKENARIO)
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">GARUDA QUEST</h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm font-semibold">
+                        Pecahkan 20 studi kasus krisis pergaulan dan adiksi digital. Latih insting kepemimpinan sosial Anda untuk menyelamatkan kawan virtual dan dapatkan sertifikat digital resmi Garuda Shield!
+                    </p>
+                </div>
+
+                <!-- Game Container Card -->
+                <div class="glass-card rounded-2xl p-6 sm:p-10 border border-brand-200 space-y-6 relative overflow-hidden bg-white shadow-xl" id="quest-container">
+                    <!-- Progress meter -->
+                    <div class="flex justify-between items-center text-xs text-brand-700 font-bold">
+                        <span>Pemberdayaan Kasus: <strong id="quest-current-number">1</strong> / 20</span>
+                        <span>Skor Keberhasilan: <strong id="quest-current-score">0</strong></span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="quest-progress-bar" class="bg-brand-500 h-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+
+                    <!-- Scene Description -->
+                    <div class="w-full min-h-32 bg-brand-50/50 rounded-xl border border-brand-100 flex flex-col justify-center p-6 relative">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium" id="quest-scene-desc">
+                            <!-- Dynamic Case Loading -->
+                        </p>
+                    </div>
+
+                    <!-- Game Choices -->
+                    <div class="space-y-3" id="quest-choices">
+                        <!-- Choice Buttons Dynamic -->
+                    </div>
+
+                    <!-- Case Feedback Notification -->
+                    <div id="quest-feedback-panel" class="hidden p-4 rounded-xl border text-xs leading-relaxed transition-all">
+                        <!-- Correct/Incorrect feedback message dynamically populated -->
+                    </div>
+
+                    <!-- Action control for continuing the game -->
+                    <div class="flex justify-end hidden" id="quest-action-area">
+                        <button onclick="nextQuestScenario()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl uppercase tracking-wider shadow">
+                            Lanjut ke Kasus Berikutnya
+                        </button>
+                    </div>
+
+                    <!-- Certificate Generation Area (Post-Game) -->
+                    <div id="quest-cert-panel" class="hidden text-center py-6 space-y-6">
+                        <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl border-4 border-double border-brand-500 space-y-6 shadow-2xl relative" id="printable-certificate">
+                            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(147,51,234,0.03),transparent)] pointer-events-none"></div>
+                            
+                            <div class="text-center space-y-1">
+                                <h3 class="text-lg font-black text-brand-600 tracking-widest uppercase font-mono">PIAGAM PENGHARGAAN KEPEMIMPINAN SOSIAL</h3>
+                                <p class="text-[9px] text-slate-500 uppercase tracking-wider">GARUDA SHIELD ANTI-DRUG COOPERATION</p>
+                            </div>
+
+                            <div class="space-y-2">
+                                <p class="text-[10px] text-slate-500 italic">Diberikan secara terhormat kepada ksatria muda:</p>
+                                <h4 class="text-2xl font-black text-slate-800 tracking-wide uppercase" id="cert-agent-name">KSATRIA SEJATI</h4>
+                                <p class="text-[10px] text-slate-500">Asal Sekolah: <span id="cert-school-name" class="font-extrabold text-brand-600">SMAN 1 JAKARTA</span> | Usia: <span id="cert-age-val" class="font-extrabold text-brand-600">17</span> Tahun</p>
+                                <div class="w-48 h-[1px] bg-brand-300 mx-auto mt-2"></div>
+                            </div>
+
+                            <p class="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+                                Atas keberanian, ketajaman logika pertahanan siber sosial, dan kelulusan paripurna dalam memecahkan 20 Studi Kasus Adiksi & Krisis Pemuda digital pada simulator <strong>Garuda Quest</strong>.
+                            </p>
+
+                            <div class="flex justify-between items-center text-[10px] text-slate-500 pt-4">
+                                <div class="text-left">
+                                    <p>Sertifikat ID: <strong class="text-slate-700">GS-9420-2026</strong></p>
+                                    <p>Verifikasi BNN Virtual: <strong class="text-accent-600 font-bold">TERVALIDASI</strong></p>
+                                </div>
+                                <div class="text-right">
+                                    <p>Sistem Penguji AI</p>
+                                    <p class="font-bold text-slate-700">GARUDA SHIELD INDONESIA</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <button onclick="window.print()" class="bg-gradient-to-r from-brand-500 to-accent-600 hover:from-brand-600 hover:to-accent-700 text-white font-black text-xs px-6 py-3.5 rounded-xl uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Sertifikat Digital
+                            </button>
+                            <button onclick="restartQuestGame()" class="border border-brand-200 hover:bg-brand-50 text-slate-700 text-xs font-black px-6 py-3.5 rounded-xl uppercase tracking-wider transition-all">
+                                Mainkan Ulang Skenario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 6: RECOVERY COMPANION -->
+        <section id="recovery" class="py-16 bg-brand-50/20 border-t border-brand-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 6 • ASISTEN DAN PENDAMPING PEMULIHAN
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">RECOVERY COMPANION</h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm font-semibold">
+                        Ruang aman penguatan pertahanan mental harian. Kelola emosi, catat target pemulihan pribadi, dan pertahankan rutinitas koping sehat Anda di sini secara rahasia.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    <!-- Daily Target Checklist -->
+                    <div class="md:col-span-7 glass-card rounded-2xl p-6 border border-brand-200 space-y-4 bg-white">
+                        <div class="flex items-center justify-between pb-3 border-b border-brand-100">
+                            <h3 class="font-extrabold text-slate-900 text-sm uppercase flex items-center gap-2">
+                                <i data-lucide="check-square" class="text-brand-500 w-5 h-5"></i>
+                                Target Penguatan Diri Harian
+                            </h3>
+                            <span class="text-[10px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full font-bold uppercase">Hari Ini</span>
+                        </div>
+
+                        <div class="space-y-3" id="recovery-checklist">
+                            <label class="flex items-center p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-200 transition-all cursor-pointer">
+                                <input type="checkbox" onchange="updateRecoveryStreak(this)" class="w-4 h-4 rounded text-brand-600 bg-white border-brand-200 focus:ring-brand-500">
+                                <span class="text-xs text-slate-700 ml-3">Belajar mandiri 15 menit tentang anatomi otak sehat vs adiksi di modul edukasi</span>
+                            </label>
+                            <label class="flex items-center p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-200 transition-all cursor-pointer">
+                                <input type="checkbox" onchange="updateRecoveryStreak(this)" class="w-4 h-4 rounded text-brand-600 bg-white border-brand-200 focus:ring-brand-500">
+                                <span class="text-xs text-slate-700 ml-3">Tulis jurnal koping emosi / bersyukur minimal 3 baris</span>
+                            </label>
+                            <label class="flex items-center p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-200 transition-all cursor-pointer">
+                                <input type="checkbox" onchange="updateRecoveryStreak(this)" class="w-4 h-4 rounded text-brand-600 bg-white border-brand-200 focus:ring-brand-500">
+                                <span class="text-xs text-slate-700 ml-3">Lakukan teknik relaksasi pernapasan 10 menit saat stres timbul</span>
+                            </label>
+                        </div>
+
+                        <!-- Add Custom Recovery Target -->
+                        <form onsubmit="addCustomRecoveryTarget(event)" class="flex space-x-2 pt-2">
+                            <input type="text" id="new-target-input" required placeholder="Tambah target penguatan baru..." class="flex-1 bg-slate-50 border border-brand-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none">
+                            <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow">Tambah</button>
+                        </form>
+                    </div>
+
+                    <!-- Motivational Quotes & Streak panel -->
+                    <div class="md:col-span-5 space-y-6">
+                        <!-- Recovery Streak Indicator Card -->
+                        <div class="glass-card rounded-2xl p-6 border border-brand-200 text-center space-y-3 bg-white shadow-sm">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-500">Total Koping Streak Anda</span>
+                            <div class="flex items-center justify-center gap-2">
+                                <i data-lucide="flame" class="w-8 h-8 text-brand-500 animate-pulse"></i>
+                                <span id="recovery-streak-counter" class="text-4xl font-black text-slate-900">0</span>
+                                <span class="text-xs text-slate-500 font-bold">Hari Berturut-turut</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed">
+                                Selesaikan seluruh target di samping untuk memperpanjang rantai penguatan mental Anda!
+                            </p>
+                        </div>
+
+                        <!-- Interactive Motivational Card -->
+                        <div class="glass-card rounded-2xl p-6 border border-brand-200 relative overflow-hidden bg-white shadow-sm">
+                            <i data-lucide="quote" class="w-8 h-8 text-brand-500/10 mb-2"></i>
+                            <p id="motivational-reminder-text" class="text-xs text-slate-600 italic leading-relaxed">
+                                "Masa depan tidak ditentukan oleh kesalahan masa lalu Anda, tetapi oleh keputusan berani yang Anda ambil detik ini."
+                            </p>
+                            <div class="mt-4 flex justify-end">
+                                <button onclick="rotateMotivationalQuote()" class="text-[10px] text-brand-600 hover:text-brand-800 font-bold flex items-center gap-1">
+                                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> Motivasi Lain
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 7: COMMUNITY SHIELD (Webinar Player, Discussion & Ambassador Selection) -->
+        <section id="community" class="py-16 bg-white border-t border-brand-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 7 • WEBINAR INTERAKTIF & KADERISASI DUTA SEBAYA
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">COMMUNITY SHIELD</h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm">
+                        Saksikan siaran webinar edukasi, tonton video podcast penanggulangan narkoba, berdiskusi di forum siswa, serta daftarkan diri dalam seleksi Putra-Putri Duta Anti Narkoba Sekolah.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Left: Webinar & Podcast Video Hub (YouTube Simulator) -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="glass-card rounded-3xl p-5 border border-brand-200 bg-white shadow-md space-y-4">
+                            <div class="flex items-center justify-between pb-2 border-b border-brand-100">
+                                <h3 class="font-extrabold text-slate-900 text-xs uppercase flex items-center gap-1.5">
+                                    <i data-lucide="video" class="text-brand-500"></i>
+                                    GARUDA WEBINAR HUB
+                                </h3>
+                                <span class="text-[9px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">SIMULATOR</span>
+                            </div>
+
+                            <!-- YouTube Video Mockup -->
+                            <div class="bg-black text-white rounded-2xl overflow-hidden aspect-video relative group shadow-lg">
+                                <!-- Background Image (Using placeholder that resembles a clean webinar screen) -->
+                                <img id="webinar-video-thumbnail" src="https://placehold.co/640x360/2e1065/ffffff?text=Webinar+Nasional+Anti-Narkoba" alt="Webinar Thumbnail" class="w-full h-full object-cover">
+                                
+                                <div class="absolute inset-0 bg-slate-950/40 flex flex-col justify-between p-4">
+                                    <div class="flex justify-between items-start">
+                                        <span class="bg-red-600 text-white text-[8px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                                            <span class="w-1.5 h-1.5 bg-white rounded-full animate-ping"></span> LIVE
+                                        </span>
+                                        <span class="text-[8px] bg-black/60 px-2 py-0.5 rounded text-slate-300">YouTube Stream</span>
+                                    </div>
+
+                                    <!-- Video Play State -->
+                                    <div class="flex items-center justify-center py-4">
+                                        <button onclick="toggleWebinarPlay()" class="w-12 h-12 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center shadow-lg transform transition group-hover:scale-110">
+                                            <i id="webinar-play-icon" data-lucide="play" class="w-6 h-6 fill-white"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="bg-black/80 p-2 rounded-lg backdrop-blur-xs">
+                                        <h4 id="webinar-video-title" class="text-[10px] font-bold text-white truncate">Webinar BNN: Kenali Bahaya Adiksi Generasi Muda</h4>
+                                        <p id="webinar-video-speaker" class="text-[8px] text-slate-300 truncate">Pembicara: Deputi Bidang Pencegahan BNN R.I.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Video Playlists -->
+                            <div class="space-y-2 pt-1">
+                                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Daftar Putar Edukasi Digital</h4>
+                                <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                    <div onclick="selectWebinarVideo('Webinar BNN: Kenali Bahaya Adiksi Generasi Muda', 'Deputi Bidang Pencegahan BNN R.I.', 'Webinar+BNN+Pencegahan+Adiksi')" class="flex items-center justify-between p-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-brand-100 cursor-pointer transition-all">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-12 h-8 bg-brand-950 text-white rounded flex items-center justify-center text-[8px] font-bold relative overflow-hidden">
+                                                <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i>
+                                            </div>
+                                            <div class="text-[9px] max-w-[130px]">
+                                                <h5 class="font-bold text-slate-800 truncate">Bahaya Adiksi Remaja</h5>
+                                                <p class="text-slate-500 truncate">BNN R.I.</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-[8px] text-slate-400">45 Mnt</span>
+                                    </div>
+
+                                    <div onclick="selectWebinarVideo('Podcast Youth: Coping Stres Tanpa Pelarian Narkoba', 'Drs. Arman, M.Si (Psikolog Anak)', 'Podcast+Youth+Coping+Stres')" class="flex items-center justify-between p-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-brand-100 cursor-pointer transition-all">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-12 h-8 bg-brand-950 text-white rounded flex items-center justify-center text-[8px] font-bold relative overflow-hidden">
+                                                <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i>
+                                            </div>
+                                            <div class="text-[9px] max-w-[130px]">
+                                                <h5 class="font-bold text-slate-800 truncate">Coping Stres Positif</h5>
+                                                <p class="text-slate-500 truncate">Arman (Psikolog)</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-[8px] text-slate-400">30 Mnt</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle: Forum Diskusi Remaja -->
+                    <div class="lg:col-span-4 glass-card rounded-3xl p-5 border border-brand-200 bg-white shadow-md space-y-4">
+                        <div class="flex justify-between items-center pb-2 border-b border-brand-100">
+                            <h3 class="font-extrabold text-slate-900 text-xs uppercase flex items-center gap-1.5">
+                                <i data-lucide="messages-square" class="text-brand-500"></i>
+                                FORUM DISKUSI SISWA
+                            </h3>
+                            <span class="text-[9px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full font-bold">14 Aktif</span>
+                        </div>
+
+                        <!-- Chat thread simulation -->
+                        <div class="space-y-2 h-48 overflow-y-auto pr-1 text-[11px]" id="forum-threads-container">
+                            <div class="p-2.5 bg-slate-50 rounded-xl border border-brand-100 space-y-1">
+                                <div class="flex justify-between text-[9px]">
+                                    <strong class="text-brand-700">Dimas (SMAN 3 Bandung)</strong>
+                                    <span class="text-slate-400">10 Mnt Lalu</span>
+                                </div>
+                                <p class="text-slate-700 leading-relaxed">Materi di webinar tadi mencerahkan banget! Ternyata neurotransmiter di otak bisa terganggu parah cuma karena penyalahgunaan zat.</p>
+                            </div>
+
+                            <div class="p-2.5 bg-slate-50 rounded-xl border border-brand-100 space-y-1">
+                                <div class="flex justify-between text-[9px]">
+                                    <strong class="text-brand-700">Siti (SMA 1 Yogyakarta)</strong>
+                                    <span class="text-slate-400">5 Mnt Lalu</span>
+                                </div>
+                                <p class="text-slate-700 leading-relaxed">Setuju Siti! Penguatan koping emosional alami jauh lebih aman daripada lari ke zat yang merusak prefrontal cortex kita.</p>
+                            </div>
+                        </div>
+
+                        <!-- Write Post Form -->
+                        <form onsubmit="postToForumThread(event)" class="space-y-2 pt-1">
+                            <div>
+                                <textarea id="forum-post-text" required placeholder="Bagikan tanggapan webinar atau caramu menolak tawaran negatif..." rows="2" class="w-full bg-slate-50 border border-brand-200 rounded-xl p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] uppercase py-2 rounded-xl shadow transition-all flex items-center justify-center gap-1">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i> Kirim Diskusi
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Seleksi Putra Putri Duta Anti Narkoba Sekolah -->
+                    <div class="lg:col-span-4 glass-card rounded-3xl p-5 border border-brand-200 bg-white shadow-md space-y-4">
+                        <div class="flex justify-between items-center pb-2 border-b border-brand-100">
+                            <h3 class="font-extrabold text-slate-900 text-xs uppercase flex items-center gap-1.5">
+                                <i data-lucide="award" class="text-brand-500 animate-pulse"></i>
+                                SELEKSI DUTA SEKOLAH
+                            </h3>
+                            <span class="text-[9px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full font-bold">Kandidat 2026</span>
+                        </div>
+
+                        <!-- Step Wizard Selection Form -->
+                        <div id="ambassador-selection-panel" class="space-y-3">
+                            <p class="text-[10px] text-slate-500 leading-relaxed">
+                                Daftarkan diri Anda menjadi representasi kader **Putra-Putri Duta Anti Narkoba** di sekolah Anda. Isi formulir kepemimpinan sosial ini untuk validasi awal.
+                            </p>
+
+                            <form id="ambassador-form" onsubmit="submitAmbassadorApplication(event)" class="space-y-2.5">
+                                <div>
+                                    <label class="block text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1">Visi & Misi Singkat Kepemimpinan</label>
+                                    <input type="text" id="amb-vision" required placeholder="Contoh: Membangun lingkungan asertif sehat" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-3 py-2 text-[11px] text-slate-800 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1">Pertanyaan Skenario: Apa koping positifmu saat stres berat?</label>
+                                    <select id="amb-scenario" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-3 py-2 text-[11px] text-slate-800 focus:outline-none">
+                                        <option value="good">Menulis jurnal, meditasi, dan olahraga fisik</option>
+                                        <option value="medium">Bermain game online seharian hingga tenang</option>
+                                        <option value="bad">Mengurung diri dan menghindari komunikasi sosial</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white font-black text-[10px] uppercase py-2.5 rounded-xl transition-all shadow">
+                                    Daftarkan Diri & Dapatkan ID Card
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Digital ID Card (Initially Hidden) -->
+                        <div id="ambassador-badge-card" class="hidden space-y-3">
+                            <div class="bg-gradient-to-tr from-brand-950 to-brand-900 text-white rounded-2xl p-4 border border-brand-500/30 text-center relative overflow-hidden shadow-lg">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-brand-500/10 rounded-full"></div>
+                                <span class="bg-brand-500 text-white text-[8px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-widest block mx-auto w-fit">KANDIDAT RESMI</span>
+                                
+                                <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto my-3 border border-white/20">
+                                    <i data-lucide="user-check" class="w-6 h-6 text-brand-300"></i>
+                                </div>
+
+                                <h4 id="amb-card-name" class="font-black text-sm uppercase tracking-wide">KSATRIA SEJATI</h4>
+                                <p id="amb-card-school" class="text-[9px] text-brand-300">SMAN 1 JAKARTA</p>
+                                
+                                <div class="w-full h-[1px] bg-brand-500/30 my-2"></div>
+                                
+                                <div class="flex justify-between items-center text-[8px] text-slate-400">
+                                    <span>ID: <strong id="amb-card-id" class="text-white">GS-AMB-4920</strong></span>
+                                    <span class="text-accent-400 font-extrabold">STATUS: SELEKSI BERKAS</span>
+                                </div>
+                            </div>
+                            <button onclick="resetAmbassadorApplication()" class="w-full border border-brand-200 hover:bg-slate-50 text-slate-700 text-[10px] font-bold py-1.5 rounded-xl transition-all">
+                                Ajukan Ulang Nominasi
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 8: GARUDA DEFENSE NETWORK (High-Impact Crisis and Risk Analyzer) -->
+        <section id="defense-network" class="py-16 bg-brand-50/20 border-t border-brand-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 8 • MOBILISASI SUMBER DAYA & ANALISIS TINGKAT DAERAH
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">GARUDA DEFENSE NETWORK</h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm font-semibold">
+                        Sistem audit kerawanan sekolah mandiri, pelaporan krisis anonim terenkripsi, dan pemetaan jaringan pertahanan lokal secara real-time.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- School Risk Audit Generator -->
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-6 border border-brand-200 bg-white shadow-xl space-y-6">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="activity" class="text-accent-500"></i>
+                                Audit Digital Ancaman Wilayah (Instant Audit Generator)
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">Masukkan nama kelurahan, kecamatan, atau sekolah Anda untuk mengaudit tingkat paparan obat terlarang di lingkungan Anda.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[9px] font-black text-slate-500 uppercase mb-1">Nama Wilayah / Sekolah</label>
+                                <input type="text" id="audit-region" placeholder="Contoh: Sukajadi, Bandung" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-black text-slate-500 uppercase mb-1">Estimasi Kasus di Sekitar</label>
+                                <select id="audit-level-guess" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none">
+                                    <option value="rendah">Tidak ada yang terdeteksi / Bersih</option>
+                                    <option value="sedang">Ada selentingan penggunaan di luar pagar sekolah</option>
+                                    <option value="tinggi">Sering terdengar kasus kriminalitas / pembolosan massal</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="generateInstantAuditReport()" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-black text-xs uppercase py-3 rounded-xl shadow-md transition-all">
+                            Buat Laporan Analisis Kerawanan Wilayah
+                        </button>
+
+                        <!-- Dynamic Audit Report Display -->
+                        <div id="audit-report-panel" class="hidden bg-slate-50 p-4 rounded-2xl border border-brand-100 space-y-4">
+                            <div class="flex items-center justify-between pb-2 border-b border-brand-100">
+                                <h4 class="font-extrabold text-xs text-slate-800 uppercase">Laporan Diagnostik Wilayah Tergenerate</h4>
+                                <span class="text-[9px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded font-bold" id="audit-report-time">2026-06-17</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                                <div class="bg-white p-2 rounded border border-brand-50">
+                                    <span class="text-slate-400 block">Tingkat Risiko</span>
+                                    <strong class="text-danger-500 uppercase font-black" id="audit-res-risk">SEDANG</strong>
+                                </div>
+                                <div class="bg-white p-2 rounded border border-brand-50">
+                                    <span class="text-slate-400 block">Indeks Proteksi</span>
+                                    <strong class="text-accent-500 font-black" id="audit-res-index">74%</strong>
+                                </div>
+                                <div class="bg-white p-2 rounded border border-brand-50">
+                                    <span class="text-slate-400 block">Status Bantuan</span>
+                                    <strong class="text-brand-500 font-black">TERJANGKAU</strong>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-relaxed" id="audit-res-desc">
+                                Wilayah terdaftar memiliki tingkat paparan moderat. Disarankan sekolah menggiatkan patroli kelompok sebaya dan mengintegrasikan modul koping stres di kurikulum harian siswa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Secure Anonymous Report Form -->
+                    <div class="lg:col-span-5 glass-card rounded-3xl p-6 border border-brand-200 bg-white shadow-xl space-y-4">
+                        <div class="pb-2 border-b border-brand-100">
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="shield-alert" class="text-danger-500 animate-pulse"></i>
+                                Pengaduan Anonim Aman (BNN Cyber-Link)
+                            </h3>
+                            <p class="text-[10px] text-slate-500 mt-1">Identitas Anda dilindungi enkripsi enkapsulasi server ganda. Laporan diteruskan ke Pusat Operasi BNN.</p>
+                        </div>
+
+                        <form onsubmit="submitAnonymousReport(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[9px] font-black text-slate-500 uppercase mb-1">Subjek Pengaduan</label>
+                                <input type="text" id="report-subject" required placeholder="Contoh: Indikasi peredaran luar pagar sekolah SMAN X" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-black text-slate-500 uppercase mb-1">Kronologi / Deskripsi Kejadian</label>
+                                <textarea id="report-desc" required placeholder="Deskripsikan dengan detail namun hindari menyebut nama asli Anda demi kerahasiaan penuh..." rows="3" class="w-full bg-slate-50 border border-brand-100 rounded-xl p-3 text-xs text-slate-800 focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-danger-500 hover:bg-danger-600 text-white font-black text-xs uppercase py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-1">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i> Kirim Laporan Rahasia Terenkripsi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 9: BRAIN SHIELD & IPWL HELP PORTAL (The Impact-Driven Helper) -->
+        <section id="brain-help" class="py-16 bg-white border-t border-brand-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="bg-brand-100 border border-brand-200 text-brand-700 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                        MODUL 9 • SINERGI KESEHATAN BIO-KOGNITIF & REHABILITASI RESMI
+                    </span>
+                    <h2 class="text-3xl font-black text-brand-950 mt-4 uppercase">
+                        NEURO-BIOCHEMICAL COPING & IPWL LOCATOR
+                    </h2>
+                    <p class="text-slate-500 mt-2 text-xs sm:text-sm font-semibold">
+                        Optimalkan regulasi kimia otak secara alami melalui asupan gizi makro-mikro penyeimbang neurotransmiter, serta temukan fasilitas perawatan medis berlisensi secara rahasia dan bebas sanksi hukum.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: Neuro-Biochemical Brain Shield Optimizer -->
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-brand-200 bg-white shadow-xl space-y-6">
+                        <div>
+                            <span class="text-[9px] bg-accent-500/10 border border-accent-500/20 text-accent-700 font-black px-3 py-1 rounded-full uppercase">Koneksi Gut-Brain & Neurotransmiter</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-3 flex items-center gap-2">
+                                <i data-lucide="brain-circuit" class="text-brand-500"></i>
+                                Neuro-Biochemical Brain Shield
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Kelola impulsivitas, kecemasan, dan kelelahan mental melalui keseimbangan sistem saraf. Pilih keluhan kognitif dominan Anda untuk merumuskan nutrisi alami pemulihan sirkuit otak Anda.
+                            </p>
+                        </div>
+
+                        <!-- Selector of Neurological Deficit State -->
+                        <div class="space-y-3">
+                            <label class="block text-[10px] font-black text-slate-500 uppercase">Pilih Keluhan Biologis Terdominan Saat Stres:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="selectBrainTarget('anxiety')" id="btn-brain-anxiety" class="brain-sel-btn p-3 rounded-xl border border-brand-200 text-left hover:bg-brand-50 transition-all text-xs font-bold active bg-brand-50 text-brand-700">
+                                    🧘 Kecemasan Tinggi / Gelisah
+                                </button>
+                                <button onclick="selectBrainTarget('brainfog')" id="btn-brain-brainfog" class="brain-sel-btn p-3 rounded-xl border border-brand-200 text-left hover:bg-brand-50 transition-all text-xs font-bold">
+                                    🌫️ Kabut Otak / Kurang Fokus
+                                </button>
+                                <button onclick="selectBrainTarget('impulsive')" id="btn-brain-impulsive" class="brain-sel-btn p-3 rounded-xl border border-brand-200 text-left hover:bg-brand-50 transition-all text-xs font-bold">
+                                    ⚡ Keinginan Impulsif / Craving
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Metabolic Brain Advice Display -->
+                        <div id="brain-analysis-display" class="bg-slate-50 p-5 rounded-2xl border border-brand-100 space-y-4">
+                            <!-- Populated Dynamically by Javascript -->
+                        </div>
+                    </div>
+
+                    <!-- Right: IPWL Official Care Locator -->
+                    <div class="lg:col-span-5 glass-card rounded-3xl p-6 border border-brand-200 bg-white shadow-xl space-y-6">
+                        <div>
+                            <span class="text-[9px] bg-red-100 text-red-700 font-black px-3 py-1 rounded-full uppercase">Pemberitahuan Medis Nyata (IPWL)</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-3 flex items-center gap-2">
+                                <i data-lucide="heart-pulse" class="text-danger-500"></i>
+                                IPWL Care Locator
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Berdasarkan regulasi sukarela **IPWL**, Anda bebas dari penuntutan pidana. Temukan klinik rujukan terdekat secara rahasia untuk berkonsultasi secara aman.
+                            </p>
+                        </div>
+
+                        <!-- Search and Province Filter -->
+                        <div class="space-y-3">
+                            <label class="block text-[10px] font-black text-slate-500 uppercase">Pilih Wilayah Provinsi Anda:</label>
+                            <select id="ipwl-province-select" onchange="searchIPWLClinics()" class="w-full bg-slate-50 border border-brand-100 rounded-xl px-3 py-3 text-xs text-slate-800 font-bold focus:outline-none">
+                                <option value="jakarta">DKI Jakarta & Banten</option>
+                                <option value="jabar">Jawa Barat</option>
+                                <option value="jateng">Jawa Tengah & DIY</option>
+                                <option value="jatim">Jawa Timur</option>
+                                <option value="luar_jawa">Luar Pulau Jawa</option>
+                            </select>
+                        </div>
+
+                        <!-- Results List -->
+                        <div id="ipwl-results-panel" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                            <!-- Clinics populated dynamically by JS -->
+                        </div>
+
+                        <!-- Hotline Prompt -->
+                        <div class="bg-brand-50 p-3.5 rounded-xl border border-brand-100 text-[11px] text-brand-700 flex items-start gap-2.5">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-slate-900 font-bold">Butuh Bimbingan Segera?</strong>
+                                Anda dapat langsung berkonsultasi dengan pendamping medis kami melalui BNN Call Center bebas pulsa di nomor <span class="font-extrabold text-brand-700">184</span>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-slate-300 py-16 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-brand-500 text-white p-2 rounded-lg">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-black text-lg text-white">GARUDA<span class="text-brand-500">SHIELD</span></span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
+                    Platform ekosistem pencegahan dini penyalahgunaan narkotika berbasis kecerdasan buatan terpadu. Memberdayakan pertahanan mental pemuda demi menyongsong generasi emas bebas ketergantungan obat berbahaya.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-black text-white uppercase tracking-wider mb-4">Navigasi Fitur</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#screening" class="hover:text-brand-400 transition-all">Penapisan Adaptif</a></li>
+                    <li><a href="#counselor" class="hover:text-brand-400 transition-all">Konselor Virtual AI</a></li>
+                    <li><a href="#simulator" class="hover:text-brand-400 transition-all">Simulasi Masa Depan</a></li>
+                    <li><a href="#quest" class="hover:text-brand-400 transition-all">Gamifikasi Quest</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-black text-white uppercase tracking-wider mb-4">Dukungan Darurat</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Butuh bantuan medis darurat rehabilitasi? Hubungi BNN Call Center:
+                </p>
+                <p class="text-sm text-brand-400 font-black mt-2">184 (Nasional)</p>
+                <p class="text-xs text-slate-400 mt-1">Kementerian Kesehatan R.I.</p>
+            </div>
+        </div>
+
+        <!-- Comprehensive Medical Disclaimer Section -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-brand-900">
+            <div class="bg-brand-900/40 border border-brand-800 rounded-2xl p-5 flex flex-col sm:flex-row items-start gap-4">
+                <div class="bg-brand-500/10 text-brand-400 p-2.5 rounded-xl shrink-0 mt-0.5">
+                    <i data-lucide="info" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1">
+                    <h5 class="text-xs font-black uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                        Pemberitahuan & Pembatasan Tanggung Jawab Medis (Medical Disclaimer)
+                    </h5>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Sistem penapisan digital <strong>GARUDA SCREEN</strong> dan pemanfaatan konselor kecerdasan buatan <strong>AI COUNSELOR</strong> dirancang khusus sebagai alat bantu deteksi dini penentu tingkat kerawanan psikososial, koping mandiri, serta penyebaran edukasi pencegahan dini penyalahgunaan narkotika secara preventif. Platform digital ini <strong>sama sekali tidak ditujukan untuk menggantikan pemeriksaan diagnostik klinis profesional medis, konsultasi psikiatris formal, konselor ketergantungan berlisensi, atau rekomendasi program rehabilitasi resmi dari Badan Narkotika Nasional (BNN)</strong>. Sangat disarankan bagi pengguna dengan keluhan adiksi akut untuk langsung menghubungi fasilitas rehabilitasi medis terdekat atau mengakses call center darurat yang terafiliasi resmi dengan dinas terkait.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-6 border-t border-brand-900 text-center text-[10px] text-slate-500">
+            &copy; 2026 GARUDA SHIELD Indonesia. Hak Cipta Dilindungi Undang-Undang. Mendukung Pembangunan Karakter Kebangsaan Bebas Narkotika.
+        </div>
+    </footer>
+
+    <!-- Script Operations Logic -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Global User Registration State Variables
+        let globalUser = {
+            name: "Ksatria Sejati",
+            school: "SMAN 1 Jakarta",
+            age: 17
+        };
+
+        // Prevention Level Tabs Switcher function
+        function switchPreventionTab(activeId) {
+            // Hide all content areas
+            const contents = document.querySelectorAll('.prev-content');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            // Reset tab button styles
+            const buttons = document.querySelectorAll('.prev-tab-btn');
+            buttons.forEach(btn => {
+                btn.className = "prev-tab-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 hover:bg-slate-200";
+            });
+
+            // Show current active content
+            document.getElementById(activeId).classList.remove('hidden');
+
+            // Apply active styles to the selected button
+            const activeBtn = document.getElementById('btn-' + activeId);
+            activeBtn.className = "prev-tab-btn active px-4 py-2 rounded-xl bg-brand-600 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md";
+        }
+
+        // Otentikasi Registration Form Handler
+        function handleRegistration(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('reg-name').value.trim();
+            const schoolInput = document.getElementById('reg-school').value.trim();
+            const ageInput = parseInt(document.getElementById('reg-age').value.trim());
+
+            if (!nameInput || !schoolInput || !ageInput) return;
+
+            // Set Global State variables
+            globalUser.name = nameInput;
+            globalUser.school = schoolInput;
+            globalUser.age = ageInput;
+
+            // Update UI components with user's specific metadata
+            document.getElementById('registered-user-badge').textContent = `Proteksi: ${globalUser.name} (${globalUser.school})`;
+            document.getElementById('welcome-user-text').textContent = `Selamat Bekerja, ${globalUser.name} - Agen Proteksi ${globalUser.school}`;
+            document.getElementById('counselor-name-title').textContent = `Konseling: ${globalUser.name}`;
+            document.getElementById('counselor-welcome-text').innerHTML = `Halo <strong>${globalUser.name}</strong> dari <strong>${globalUser.school}</strong>! Saya adalah <strong>Garuda Shield AI Counselor</strong>. Di sini Anda bebas bercerita apa pun tanpa takut dihakimi. Bagaimana perasaan Anda hari ini?`;
+            
+            // Set values inside certificate printable area
+            document.getElementById('cert-agent-name').textContent = globalUser.name.toUpperCase();
+            document.getElementById('cert-school-name').textContent = globalUser.school.toUpperCase();
+            document.getElementById('cert-age-val').textContent = globalUser.age;
+
+            // Dismiss gateway registration overlay
+            const modal = document.getElementById('entry-gate-modal');
+            modal.classList.add('hidden');
+
+            // Initialize simulator and game on load
+            switchSimulatorCategory('edu');
+            loadQuestScenario(0);
+
+            // Send custom notification
+            showCustomNotification(`Otentikasi Berhasil! Mitra Sekolah: ${globalUser.school} Terkoneksi.`);
+        }
+
+        // Mobile Menu Navigation Controls
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Wizard Screening Step-by-Step Navigation
+        let currentScreeningStep = 1;
+
+        // Render dot indicator initially
+        const dotsContainer = document.getElementById('form-dots');
+        dotsContainer.innerHTML = '';
+        for (let idx = 1; idx <= 10; idx++) {
+            const span = document.createElement('span');
+            span.id = `dot-indicator-${idx}`;
+            span.className = idx === 1 ? "w-3 h-3 bg-brand-500 rounded-full" : "w-3 h-3 bg-slate-200 rounded-full";
+            dotsContainer.appendChild(span);
+        }
+
+        function navigateStep(targetStep) {
+            // Hide current active step
+            document.getElementById(`q-step-${currentScreeningStep}`).classList.add('hidden');
+            // Show target step
+            document.getElementById(`q-step-${targetStep}`).classList.remove('hidden');
+
+            // Update state
+            currentScreeningStep = targetStep;
+
+            // Render Header indicators
+            document.getElementById('form-step-num').textContent = currentScreeningStep;
+            
+            // Adjust dots style
+            for (let i = 1; i <= 10; i++) {
+                const dot = document.getElementById(`dot-indicator-${i}`);
+                if (dot) {
+                    if (i <= currentScreeningStep) {
+                        dot.className = "w-3.5 h-3.5 bg-brand-500 rounded-full transition-all";
+                    } else {
+                        dot.className = "w-3.5 h-3.5 bg-slate-200 rounded-full transition-all";
+                    }
+                }
+            }
+        }
+
+        // execute Adaptive Screening Evaluation (DVS Calculation)
+        function executeAdaptiveScreening(event) {
+            event.preventDefault();
+
+            // Fetch 10 answers
+            const q1 = parseFloat(document.getElementById('scr-q1').value);
+            const q2 = parseFloat(document.getElementById('scr-q2').value);
+            const q3 = parseFloat(document.getElementById('scr-q3').value);
+            const q4 = parseFloat(document.getElementById('scr-q4').value);
+            const q5 = parseFloat(document.getElementById('scr-q5').value);
+            const q6 = parseFloat(document.getElementById('scr-q6').value);
+            const q7 = parseFloat(document.getElementById('scr-q7').value);
+            const q8 = parseFloat(document.getElementById('scr-q8').value);
+            const q9 = parseFloat(document.getElementById('scr-q9').value);
+            const q10 = parseFloat(document.getElementById('scr-q10').value);
+
+            // Weight calculation across 10 components
+            let rawScore = (
+                (q1 * 0.12) +
+                (q2 * 0.15) +
+                (q3 * 0.10) +
+                (q4 * 0.12) +
+                (q5 * 0.10) +
+                (q6 * 0.12) +
+                (q7 * 0.10) +
+                (q8 * 0.05) +
+                (q9 * 0.08) +
+                (q10 * 0.06)
+            );
+
+            const dvsScore = Math.round(Math.min(Math.max(rawScore, 5), 98));
+
+            let riskCategory = "Rendah";
+            let badgeColorClass = "bg-emerald-500";
+            let dominantFactors = [];
+            let recommendation = "";
+
+            if (dvsScore >= 70) {
+                riskCategory = "Tinggi";
+                badgeColorClass = "bg-danger-500";
+            } else if (dvsScore >= 40) {
+                riskCategory = "Sedang";
+                badgeColorClass = "bg-brand-500";
+            }
+
+            if (q2 >= 60 || q6 >= 60) dominantFactors.push("Kerentanan Tekanan Teman Sebaya");
+            if (q4 >= 50) dominantFactors.push("Disfungsi Hubungan Keluarga");
+            if (q5 >= 60 || q7 >= 50) dominantFactors.push("Keterbatasan Koping Stres & Kesehatan Mental");
+            if (q3 >= 50 || q10 >= 50) dominantFactors.push("Paparan Akses Pengedaran Wilayah");
+
+            if (dominantFactors.length === 0) {
+                dominantFactors.push("Tidak ada pemicu ekstrem terdeteksi");
+            }
+
+            if (riskCategory === "Tinggi") {
+                recommendation = `Halo ${globalUser.name} dari ${globalUser.school}, Anda terdeteksi berada di zona RISIKO TINGGI terkena adiksi. Segera kurangi paparan kelompok sebaya Anda, bangun komunikasi yang kuat, jalankan koping harian di Recovery Companion secara disiplin, dan mintalah bimbingan profesional melalui AI Counselor atau hubungi mentor sebaya kami.`;
+            } else if (riskCategory === "Sedang") {
+                recommendation = `Halo ${globalUser.name} dari ${globalUser.school}, tingkat risiko Anda tergolong SEDANG. Anda rentan terpengaruh saat stres melanda atau mendapat dorongan pergaulan sosial. Perkuat pertahanan koping asertif Anda, ikuti aktivitas komunitas positif di Community Shield, dan gunakan jurnal Recovery Companion.`;
+            } else {
+                recommendation = `Halo ${globalUser.name} dari ${globalUser.school}, luar biasa! Risiko adiksi Anda tergolong RENDAH. Pertahankan lingkungan hidup sehat Anda, jadilah agen pertahanan sebaya aktif di daerah Anda, dan bantu selamatkan teman virtual Anda di modul Garuda Quest!`;
+            }
+
+            let pred1Y = Math.round(dvsScore * 0.4);
+            let pred3Y = Math.round(dvsScore * 0.7);
+            let pred5Y = Math.round(dvsScore * 1.1);
+
+            pred1Y = Math.min(pred1Y, 95);
+            pred3Y = Math.min(pred3Y, 98);
+            pred5Y = Math.min(pred5Y, 99);
+
+            document.getElementById('dvs-score-text').textContent = dvsScore;
+            
+            const badge = document.getElementById('dvs-category-badge');
+            badge.textContent = riskCategory;
+            badge.className = `text-[8px] font-bold px-2 py-0.5 rounded-full text-white ${badgeColorClass} uppercase`;
+
+            const offset = 251.2 - (251.2 * dvsScore) / 100;
+            const circle = document.getElementById('dvs-gauge-circle');
+            circle.setAttribute('stroke-dashoffset', offset);
+            circle.setAttribute('class', `transition-all duration-500`);
+            
+            if (riskCategory === "Tinggi") circle.setAttribute('stroke', '#ef4444');
+            else if (riskCategory === "Sedang") circle.setAttribute('stroke', '#a855f7');
+            else circle.setAttribute('stroke', '#0d9488');
+
+            document.getElementById('pred-1y').textContent = `${pred1Y}%`;
+            document.getElementById('pred-3y').textContent = `${pred3Y}%`;
+            document.getElementById('pred-5y').textContent = `${pred5Y}%`;
+
+            document.getElementById('bar-1y').style.width = `${pred1Y}%`;
+            document.getElementById('bar-3y').style.width = `${pred3Y}%`;
+            document.getElementById('bar-5y').style.width = `${pred5Y}%`;
+
+            document.getElementById('res-dominant-factor').textContent = dominantFactors.join(", ");
+            document.getElementById('res-action-plan').textContent = recommendation;
+
+            document.getElementById('screening-result-placeholder').classList.add('hidden');
+            document.getElementById('screening-result-panel').classList.remove('hidden');
+
+            document.getElementById('screening-result-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FUTURE ME SIMULATOR: Toggle Scenario paths based on categories
+        const simulatorData = {
+            edu: {
+                positive: {
+                    title: "Pendidikan & Fungsi Kognitif (Usia 22 Tahun)",
+                    desc: "Anda lulus sarjana dengan predikat terpuji. Lobus frontal otak Anda berkembang sempurna tanpa kerusakan struktural, memaksimalkan ketahanan memori jangka panjang, kecerdasan analitik, dan kontrol emosional yang tinggi.",
+                    points: ["Transmisi sinapsis saraf berfungsi 100% optimal.", "Fokus kognitif dan daya ingat berada pada level puncak akademis.", "Dipercaya memimpin berbagai forum ilmiah kampus."]
+                },
+                negative: {
+                    title: "Kerusakan Saraf & Kegagalan Akademik (Usia 22 Tahun)",
+                    desc: "Anda dikeluarkan dari institusi pendidikan karena bolos kronis. Otak Anda mengalami atropi struktural akibat penyalahgunaan obat stimulan yang merusak sirkuit dopamin, memicu kabut otak (brain fog) permanen dan kepikunan dini.",
+                    points: ["Depresi dopaminergik berat memicu ketidakstabilan suasana hati ekstrem.", "Kemampuan belajar akademis menurun secara drastis hingga 70%.", "Ketergantungan psikis total pada zat adiktif."]
+                }
+            },
+            career: {
+                positive: {
+                    title: "Karir, Finansial & Stabilitas (Usia 28 Tahun)",
+                    desc: "Membangun karir yang pesat di perusahaan teknologi nasional. Portofolio finansial sehat, memiliki tabungan investasi mandiri, dan dihormati oleh rekan kerja sebagai figur yang tenang, produktif, dan berintegritas.",
+                    points: ["Stabilitas emosional mendukung pemecahan masalah kompleks.", "Bebas dari beban hutang konsumtif untuk zat adiktif.", "Kepercayaan klien dan mitra bisnis terjaga secara konsisten."]
+                },
+                negative: {
+                    title: "Keruntuhan Profesional & Hutang (Usia 28 Tahun)",
+                    desc: "Sering dipecat dari pekerjaan akibat hilangnya produktivitas. Catatan kriminal kepolisian mempersulit Anda melamar kerja formal. Keuangan hancur karena seluruh tabungan habis demi membeli obat-obatan terlarang.",
+                    points: ["Ditolak oleh berbagai sektor pekerjaan formal akibat catatan hitam hukum.", "Tergoda terjerat hutang pinjaman online ilegal guna menyokong ketergantungan.", "Kemunduran etika kerja profesional secara signifikan."]
+                }
+            },
+            health: {
+                positive: {
+                    title: "Kesehatan Fisik & Umur Panjang (Usia 35 Tahun)",
+                    desc: "Memiliki kebugaran metabolisme yang sangat prima. Jantung, ginjal, dan hati Anda berfungsi optimal secara fisiologis. Bebas dari gangguan kecemasan parah maupun tremor motorik, tampak awet muda dan bertenaga.",
+                    points: ["Kapasitas organ vital terlindung dari paparan racun sintetis.", "Sistem kekebalan tubuh bekerja aktif menangkal infeksi patogen.", "Kesehatan jiwa stabil, tenang, dan memiliki kesadaran spiritual."]
+                },
+                negative: {
+                    title: "Komplikasi Kronis & Penuaan Dini (Usia 35 Tahun)",
+                    desc: "Menderita komplikasi kerusakan ginjal dan hati kronis (sirosis). Mengalami tremor motorik tangan, penuaan dini, serta paranoia ekstrem (skizofrenia sekunder) akibat paparan jangka panjang psikotropika sintetis.",
+                    points: ["Keterbatasan kapasitas fisik secara drastis untuk beraktivitas.", "Risiko tinggi kematian mendadak akibat komplikasi pernapasan.", "Kerusakan sel saraf otonom memicu gangguan tidur kronis."]
+                }
+            },
+            social: {
+                positive: {
+                    title: "Relasi Sosial & Harmonisasi Keluarga (Usia 40 Tahun)",
+                    desc: "Menjadi figur penutan yang dihormati di lingkungan keluarga dan masyarakat sekitar. Anak-anak tumbuh dengan keteladanan yang baik, didukung lingkaran pertemanan suportif yang berfokus pada kesejahteraan.",
+                    points: ["Hubungan pernikahan harmonis didasari rasa saling percaya.", "Menjadi kebanggaan besar bagi kedua orang tua di usia senja mereka.", "Mampu memberikan kontribusi sosial bagi pembangunan wilayah."]
+                },
+                negative: {
+                    title: "Isolasi Sosial & Keretakan Keluarga (Usia 40 Tahun)",
+                    desc: "Mengalami pengucilan total dari masyarakat. Hubungan dengan keluarga inti rusak parah akibat hilangnya kepercayaan dan tindakan kekerasan emosional. Menghabiskan sisa hidup dalam kesepian dan rasa bersalah.",
+                    points: ["Mengalami penolakan sosial yang meluas dari kerabat dekat.", "Menyebabkan penyesalan dan penderitaan emosional bagi orang tua.", "Kehilangan seluruh jaringan pertemanan sejati."]
+                }
+            }
+        };
+
+        function switchSimulatorCategory(category) {
+            const buttons = document.querySelectorAll('.sim-category-btn');
+            buttons.forEach(btn => {
+                btn.className = "sim-category-btn px-4 py-2.5 rounded-xl bg-white border border-brand-200 text-slate-700 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5";
+            });
+
+            const activeBtn = document.getElementById(`sim-btn-${category}`);
+            activeBtn.className = "sim-category-btn active px-4 py-2.5 rounded-xl bg-brand-600 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md";
+
+            const posData = simulatorData[category].positive;
+            document.getElementById('sim-path-positive').innerHTML = `
+                <div class="bg-emerald-500/5 p-4 rounded-xl border border-emerald-200 space-y-2">
+                    <h4 class="font-bold text-slate-800 text-sm">${posData.title}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">${posData.desc}</p>
+                </div>
+                <ul class="text-xs text-slate-500 space-y-2">
+                    ${posData.points.map(pt => `<li class="flex items-center gap-2"><i data-lucide="check" class="text-emerald-500 w-4 h-4 flex-shrink-0"></i> ${pt}</li>`).join('')}
+                </ul>
+            `;
+
+            const negData = simulatorData[category].negative;
+            document.getElementById('sim-path-negative').innerHTML = `
+                <div class="bg-danger-50/50 p-4 rounded-xl border border-danger-200 space-y-2">
+                    <h4 class="font-bold text-slate-800 text-sm">${negData.title}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">${negData.desc}</p>
+                </div>
+                <ul class="text-xs text-slate-500 space-y-2">
+                    ${negData.points.map(pt => `<li class="flex items-center gap-2"><i data-lucide="x" class="text-danger-500 w-4 h-4 flex-shrink-0"></i> ${pt}</li>`).join('')}
+                </ul>
+            `;
+            
+            lucide.createIcons();
+        }
+
+        // GARUDA QUEST: 20 Extensive Case Studies Database
+        const questDatabase = [
+            {
+                q: "Seorang kawan kelas menawarkan sebutir pil misterius yang diklaim sebagai 'smart-drug' agar Anda tetap fokus dan tahan begadang belajar menjelang Ujian Nasional. Apa tindakan paling asertif?",
+                a: [
+                    { text: "Menolak tegas dengan alasan kesehatan, lalu menyarankan kawan tersebut istirahat teratur demi menjaga sel otak.", correct: true, feedback: "Tepat! 'Smart-drug' ilegal umumnya merupakan amfetamin stimulan yang merusak neurotransmiter dopamin." },
+                    { text: "Mencobanya sekali saja karena penasaran demi mendapatkan nilai akademis yang tinggi.", correct: false, feedback: "Keliru. Satu pil stimulan dapat memicu adiksi cepat dan kecemasan hebat di esok hari." }
+                ]
+            },
+            {
+                q: "Anda menemukan kawan dekat menyembunyikan plastik klip berisi serbuk putih di dalam tas sekolahnya. Dia memohon Anda merahasiakannya demi solidaritas.",
+                a: [
+                    { text: "Membujuknya secara persuasif untuk berkonsultasi dengan konselor sekolah/BK sebelum terlambat.", correct: true, feedback: "Sangat Bijak! Solidaritas sejati adalah mencegah kawan terjerumus dalam kehancuran." },
+                    { text: "Membiarkannya dan merahasiakannya karena takut dicap pengkhianat pertemanan.", correct: false, feedback: "Salah. Membiarkannya sama saja dengan membiarkan kawan Anda perlahan menuju kematian saraf." }
+                ]
+            },
+            {
+                q: "Di sebuah pesta ulang tahun, Anda ditawari rokok vape (liquid) yang dicurigai telah dicampur dengan sediaan sintetis (tembakau gorilla/synthetic cannabinoid).",
+                a: [
+                    { text: "Menolak tegas, meletakkan pod, dan mengajak kawan lain berpindah lokasi tongkrongan.", correct: true, feedback: "Luar Biasa! Canabinoid sintetis memicu distorsi persepsi parah dan serangan jantung mendadak." },
+                    { text: "Mencobanya sedikit karena tidak enak hati menolak tawaran tuan rumah.", correct: false, feedback: "Berbahaya! Paparan pertama ganja sintetis dapat memicu psikosis akut instan." }
+                ]
+            },
+            {
+                q: "Seorang asing tidak dikenal di halte dekat sekolah menawarkan sebungkus 'permen energi' gratis yang tidak memiliki label izin edar BPOM.",
+                a: [
+                    { text: "Menolak pemberian secara dingin dan segera berjalan menuju area yang ramai orang.", correct: true, feedback: "Tepat! Pengedar kerap menyamarkan psikotropika dalam bentuk permen untuk menjerat target baru." },
+                    { text: "Menerimanya dan memakan permen tersebut karena merasa mubazir menolaknya.", correct: false, feedback: "Salah. Mengonsumsi zat tanpa izin edar formal sangat membahayakan metabolisme tubuh." }
+                ]
+            },
+            {
+                q: "Anda menemukan grup obrolan tersembunyi di aplikasi pesan sekolah yang menjual obat penenang ilegal dengan dalih 'solusi tidur nyenyak bebas stres'.",
+                a: [
+                    { text: "Mengambil tangkapan layar (screenshot) sebagai bukti kuat lalu menyerahkannya ke guru BK atau BNN.", correct: true, feedback: "Hebat! Anda berkontribusi memutus rantai peredaran digital gelap di sekolah." },
+                    { text: "Ikut memantau grup tersebut dan menyebarkannya kepada teman lain yang sering mengeluh insomnia.", correct: false, feedback: "Keliru. Menyebarkan informasi obat ilegal dapat dipidana sesuai undang-undang narkotika." }
+                ]
+            },
+            {
+                q: "Kawan yang kecanduan berat meminjam uang kepada Anda dengan alasan darurat membayar biaya pengobatan medis keluarganya.",
+                a: [
+                    { text: "Menolak meminjamkan uang tunai, namun menawarkan bantuan langsung membelikan obat yang dibutuhkan.", correct: true, feedback: "Cerdas! Pecandu akan menggunakan manipulasi emosi apa pun demi mendapatkan uang membeli zat adiktif." },
+                    { text: "Langsung mentransfer uang tersebut karena merasa iba tanpa melakukan verifikasi terlebih dahulu.", correct: false, feedback: "Keliru. Uang yang Anda berikan berpotensi besar disalahgunakan untuk membeli dosis narkoba baru." }
+                ]
+            },
+            {
+                q: "Kawan karib Anda menderita depresi akibat masalah keluarga berat dan berencana menyalahgunakan obat tidur dosis tinggi milik ibunya.",
+                a: [
+                    { text: "Menemaninya bercerita dan segera berkoordinasi dengan layanan konseling kesehatan mental darurat.", correct: true, feedback: "Sangat Mulia! Anda menjadi penyelamat kehidupan mental dan fisik kawan Anda." },
+                    { text: "Mendukung tindakannya agar ia bisa tidur tenang sejenak melepaskan beban pikirannya.", correct: false, feedback: "Salah besar! Penyalahgunaan depresan dosis tinggi dapat mengakibatkan henti napas permanen." }
+                ]
+            },
+            {
+                q: "Di komunitas motor lokal, Anda dipaksa meminum minuman keras oplosan sebagai ritual wajib 'keanggotaan solid'.",
+                a: [
+                    { text: "Menolak keras, menegaskan prinsip kesehatan Anda, dan keluar dari keanggotaan klub tersebut.", correct: true, feedback: "Tangguh! Komunitas yang sehat tidak akan pernah mengorbankan organ fisik anggotanya." },
+                    { text: "Ikut meminumnya sedikit demi mendapatkan pengakuan dan rasa solidaritas kelompok.", correct: false, feedback: "Fatal! Minuman oplosan mengandung metanol beracun yang memicu kebutaan dan kematian mendadak." }
+                ]
+            },
+            {
+                q: "Sebuah akun media sosial menawarkan suplemen penurun berat badan instan secara murah, namun diidentifikasi mengandung zat derivat amfetamin.",
+                a: [
+                    { text: "Melaporkan akun tersebut ke kominfo/cyber BNN dan memilih diet sehat berdasar saran ahli gizi.", correct: true, feedback: "Cerdas! Amfetamin pada obat diet ilegal merusak jantung dan memicu adiksi parah." },
+                    { text: "Membelinya karena ingin kurus secara praktis tanpa repot olahraga berat.", correct: false, feedback: "Salah. Bahaya kesehatan jangka panjang tidak sebanding dengan hasil instan." }
+                ]
+            },
+            {
+                q: "Anda mencurigai seorang pedagang kaki lima di luar pagar sekolah kerap mengedarkan pil koplo secara sembunyi-sembunyi kepada adik kelas.",
+                a: [
+                    { text: "Melaporkan kecurigaan tersebut secara anonim dan aman melalui Garuda Defense Network.", correct: true, feedback: "Brilian! Anda berperan aktif melindungi ratusan siswa lain dari bahaya laten pengedar." },
+                    { text: "Menghasut teman untuk menghakimi pedagang tersebut secara kekerasan fisik.", correct: false, feedback: "Kurang tepat. Tindakan hukum harus diserahkan kepada pihak berwajib demi aspek legalitas." }
+                ]
+            },
+            {
+                q: "Pacar Anda mengajak Anda mencoba menghisap zat inhalan (lem kayu) bersama di taman sepi dengan alasan mencari sensasi rileks.",
+                a: [
+                    { text: "Menolak ajakan tersebut secara tegas, mengedukasi tentang kerusakan otak akibat lem, dan mengevaluasi relasi Anda dengannya.", correct: true, feedback: "Tegas! Menghirup zat inhalan melarutkan selaput lemak pelindung otak secara instan." },
+                    { text: "Mengikuti ajakannya demi menjaga perasaan cinta dan kerukunan hubungan.", correct: false, feedback: "Keliru. Cinta sejati tidak akan pernah menuntut Anda merusak sistem saraf tubuh sendiri." }
+                ]
+            },
+            {
+                q: "Menemukan sebuah jarum suntik bekas pakai berserakan di wastafel toilet umum sekolah Anda.",
+                a: [
+                    { text: "Melaporkannya ke petugas kebersihan/sarpras sekolah agar dibuang secara aman dengan protokol biohazard.", correct: true, feedback: "Sangat bertanggung jawab! Jarum suntik bekas berisiko tinggi menularkan virus HIV/Hepatitis." },
+                    { text: "Mengambil jarum tersebut dengan tangan kosong karena ingin menelitinya sendiri.", correct: false, feedback: "Berbahaya! Kontak langsung tanpa alat pelindung berpotensi memicu kecelakaan medis fatal." }
+                ]
+            },
+            {
+                q: "Teman sekelas mengajak Anda membeli obat batuk cair sediaan berlebih untuk disalahgunakan demi mencapai efek teler (dextromethorphan abuse).",
+                a: [
+                    { text: "Menjelaskan bahaya kerusakan ginjal akibat dosis berlebih dan menolak keras ajakannya.", correct: true, feedback: "Tepat! Dosis berlebih dextromethorphan menyebabkan gagal ginjal akut dan kerusakan sistem saraf." },
+                    { text: "Ikut urunan uang karena tidak ingin dibilang pelit oleh kelompok belajar.", correct: false, feedback: "Salah. Membantu mendanai aktivitas ilegal merugikan kesehatan kawan Anda dan diri Anda." }
+                ]
+            },
+            {
+                q: "Diajak kawan mengonsumsi mushroom (jamur kotoran hewan) kering saat berkemah di gunung dengan iming-iming melihat hal indah.",
+                a: [
+                    { text: "Menolak tegas karena menyadari bahaya halusinogen yang merusak kestabilan panca indera.", correct: true, feedback: "Hebat! Mushroom mengandung zat psilosibin yang memicu halusinasi menakutkan dan trauma mental." },
+                    { text: "Mencobanya karena beranggapan jamur alami organik aman dikonsumsi.", correct: false, feedback: "Mitos salah! Banyak tanaman alami memiliki kadar toksin halusinogen yang sangat merusak saraf." }
+                ]
+            },
+            {
+                q: "Sponsor palsu di turnamen game online menawarkan pil penambah fokus ilegal agar Anda memenangkan pertandingan final e-sports.",
+                a: [
+                    { text: "Menolak tawaran tersebut dan melaporkan akun penyelenggara ke panitia resmi turnamen.", correct: true, feedback: "Sikap Sportif! Integritas dan kesehatan mental jauh lebih mulia daripada kemenangan curang." },
+                    { text: "Mengkonsumsi pil tersebut agar tim Anda keluar sebagai juara pertama.", correct: false, feedback: "Keliru. Kemenangan palsu mengorbankan integritas dan fungsi kognitif otak Anda." }
+                ]
+            },
+            {
+                q: "Anggota geng motor mengancam akan menjauhkan Anda dari lingkungan jika menolak mengantarkan paket titipan mencurigakan ke alamat asing.",
+                a: [
+                    { text: "Melaporkan ancaman pemerasan ini ke orang tua, guru, atau sistem aduan anonim Garuda Shield.", correct: true, feedback: "Sangat Tepat! Jangan pernah menjadi kurir kurasi narkoba karena hukum tidak mengenal alasan paksaan." },
+                    { text: "Mengantarkannya sekali saja karena takut diancam kekerasan oleh kelompok tersebut.", correct: false, feedback: "Salah. Membawa paket ilegal dapat menyeret Anda ke dalam pidana berat sebagai pengedar." }
+                ]
+            },
+            {
+                q: "Menemukan kawan baik mengendus lem sintetis di gudang sekolah, wajahnya tampak merah padam dan berperilaku sangat emosional.",
+                a: [
+                    { text: "Segera menjauh untuk keselamatan Anda, lalu melaporkannya ke tim krisis sekolah agar ditolong secara medis.", correct: true, feedback: "Langkah Aman! Orang dalam pengaruh zat adiktif sering mengalami delusi agresif berbahaya." },
+                    { text: "Mendekatinya dan mencoba menenangkannya dengan merangkulnya secara langsung.", correct: false, feedback: "Berisiko. Tindakan agresif tidak terduga dapat membahayakan keselamatan diri Anda." }
+                ]
+            },
+            {
+                q: "Diajak menghadiri sebuah 'rave party' liar yang terindikasi kuat menjadi tempat transaksi pil ekstasi ilegal.",
+                a: [
+                    { text: "Menolak ajakan tersebut dan memilih menghabiskan malam minggu dengan hobi positif bersama keluarga.", correct: true, feedback: "Pilihan Hebat! Menghindari lingkungan berisiko tinggi adalah langkah preventif paling efektif." },
+                    { text: "Pergi sekadar ingin tahu atmosfernya dan berjanji tidak akan menyentuh narkobanya.", correct: false, feedback: "Berisiko tinggi! Penggerebekan polisi di tempat kejadian dapat menyeret Anda ke ranah hukum." }
+                ]
+            },
+            {
+                q: "Teman Anda mengeluh sakit gigi parah dan mengajak Anda patungan membeli obat nyeri golongan opioid keras secara ilegal tanpa resep dokter.",
+                a: [
+                    { text: "Menyarankannya pergi ke klinik gigi terdekat dan menolak patungan obat ilegal.", correct: true, feedback: "Sangat Tepat! Opioid keras memicu kecanduan fatal yang merusak organ pernapasan jika disalahgunakan." },
+                    { text: "Patungan membelinya karena ingin membantu meredakan rasa sakit giginya dengan cepat.", correct: false, feedback: "Keliru. Membantu membeli obat keras tanpa resep membahayakan keselamatan kawan Anda." }
+                ]
+            },
+            {
+                q: "Seorang kawan depresi berat menolak diobati karena takut catatan medis rehabilitasi akan membuatnya dikeluarkan dari sekolah.",
+                a: [
+                    { text: "Mengedukasinya bahwa UU menjamin kerahasiaan penuh pasien rehabilitasi sukarela (IPWL) bebas dari tuntutan hukum.", correct: true, feedback: "Luar Biasa! Pemahaman regulasi IPWL membantu kawan Anda berani mengambil langkah pemulihan." },
+                    { text: "Mendukung keputusannya untuk menyembunyikan kondisinya dan mengobati diri sendiri secara mandiri.", correct: false, feedback: "Sangat Berbahaya! Pemulihan adiksi tanpa pendampingan medis profesional hampir selalu berujung kegagalan." }
+                ]
+            }
+        ];
+
+        let questCurrentIndex = 0;
+        let questScoreVal = 0;
+
+        function loadQuestScenario(index) {
+            if (index >= questDatabase.length) {
+                // Game Completed successfully
+                document.getElementById('quest-scene-desc').innerHTML = `<i data-lucide="check-circle" class="w-12 h-12 text-accent-500 mx-auto mb-3"></i> Misi Garuda Quest Selesai! Anda berhasil menyelesaikan 20 studi kasus kepemimpinan sosial.`;
+                document.getElementById('quest-choices').innerHTML = '';
+                document.getElementById('quest-feedback-panel').classList.add('hidden');
+                document.getElementById('quest-action-area').classList.add('hidden');
+                
+                // Set score
+                document.getElementById('quest-current-score').textContent = questScoreVal;
+
+                // Show certificate
+                document.getElementById('quest-cert-panel').classList.remove('hidden');
+                return;
+            }
+
+            // Update stats UI
+            document.getElementById('quest-current-number').textContent = index + 1;
+            document.getElementById('quest-current-score').textContent = questScoreVal;
+
+            const progressPct = ((index + 1) / questDatabase.length) * 100;
+            document.getElementById('quest-progress-bar').style.width = `${progressPct}%`;
+
+            const scenario = questDatabase[index];
+            document.getElementById('quest-scene-desc').textContent = scenario.q;
+
+            const choicesContainer = document.getElementById('quest-choices');
+            choicesContainer.innerHTML = '';
+
+            scenario.a.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-brand-200 bg-slate-50 hover:bg-brand-50 text-xs sm:text-sm font-semibold transition-all flex items-center justify-between";
+                btn.innerHTML = `<span>${choice.text}</span> <i data-lucide="chevron-right" class="w-4 h-4 text-brand-500"></i>`;
+                btn.onclick = () => evaluateQuestChoice(idx);
+                choicesContainer.appendChild(btn);
+            });
+
+            // Hide feedback elements
+            document.getElementById('quest-feedback-panel').classList.add('hidden');
+            document.getElementById('quest-action-area').classList.add('hidden');
+
+            lucide.createIcons();
+        }
+
+        function evaluateQuestChoice(choiceIndex) {
+            const scenario = questDatabase[questCurrentIndex];
+            const selected = scenario.a[choiceIndex];
+
+            const fbPanel = document.getElementById('quest-feedback-panel');
+            fbPanel.classList.remove('hidden');
+
+            if (selected.correct) {
+                questScoreVal += 10;
+                fbPanel.className = "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs leading-relaxed transition-all";
+                fbPanel.innerHTML = `<strong>Tepat! (Keberhasilan +10):</strong> ${selected.feedback}`;
+            } else {
+                fbPanel.className = "p-4 rounded-xl border border-danger-200 bg-danger-50 text-danger-800 text-xs leading-relaxed transition-all";
+                fbPanel.innerHTML = `<strong>Kurang Tepat (Keberhasilan +0):</strong> ${selected.feedback}`;
+            }
+
+            // Disable all option buttons
+            const buttons = document.getElementById('quest-choices').querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Show Lanjut button
+            document.getElementById('quest-action-area').classList.remove('hidden');
+        }
+
+        function nextQuestScenario() {
+            questCurrentIndex++;
+            loadQuestScenario(questCurrentIndex);
+        }
+
+        function restartQuestGame() {
+            questCurrentIndex = 0;
+            questScoreVal = 0;
+            document.getElementById('quest-cert-panel').classList.add('hidden');
+            loadQuestScenario(0);
+        }
+
+        // RECOVERY COMPANION Checklist State management
+        let currentRecoveryStreak = 0;
+
+        function updateRecoveryStreak(checkbox) {
+            const list = document.getElementById('recovery-checklist');
+            const totalCheckboxes = list.querySelectorAll('input[type="checkbox"]').length;
+            const checkedCheckboxes = list.querySelectorAll('input[type="checkbox"]:checked').length;
+
+            if (checkedCheckboxes === totalCheckboxes) {
+                currentRecoveryStreak++;
+                document.getElementById('recovery-streak-counter').textContent = currentRecoveryStreak;
+                
+                showCustomNotification("🌟 Target Harian Terpenuhi! Streak bertambah.");
+            }
+        }
+
+        function addCustomRecoveryTarget(event) {
+            event.preventDefault();
+            const input = document.getElementById('new-target-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const list = document.getElementById('recovery-checklist');
+            const label = document.createElement('label');
+            label.className = "flex items-center p-3 rounded-xl bg-slate-50 border border-brand-200 hover:border-brand-300 transition-all cursor-pointer";
+            label.innerHTML = `
+                <input type="checkbox" onchange="updateRecoveryStreak(this)" class="w-4 h-4 rounded text-brand-600 bg-white border-brand-200 focus:ring-brand-500">
+                <span class="text-xs text-slate-700 ml-3">${text}</span>
+            `;
+            list.appendChild(label);
+            input.value = "";
+        }
+
+        const motivationalQuotes = [
+            "\"Masa depan tidak ditentukan oleh kesalahan masa lalu Anda, tetapi oleh keputusan berani yang Anda ambil detik ini.\"",
+            "\"Rasa sakit saat menolak keinginan buruk hari ini jauh lebih ringan dibanding penyesalan di masa depan.\"",
+            "\"Anda adalah pelindung utama dari mimpi-mimpi hebat Anda sendiri. Jangan biarkan adiksi merenggutnya.\"",
+            "\"Masa muda Anda adalah kanvas emas yang terlalu indah untuk dikotori oleh adiksi zat berbahaya.\"",
+            "\"Setiap kali Anda menolak godaan buruk, Anda sedang menyelamatkan satu peluang berharga di masa depan.\""
+        ];
+
+        function rotateMotivationalQuote() {
+            const textNode = document.getElementById('motivational-reminder-text');
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            textNode.textContent = randomQuote;
+        }
+
+        function postToForumThread(event) {
+            event.preventDefault();
+            const textInput = document.getElementById('forum-post-text');
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            const threadsContainer = document.getElementById('forum-threads-container');
+            const post = document.createElement('div');
+            post.className = "p-3 bg-brand-50 rounded-xl border border-brand-200 space-y-1 animate-pulse";
+            post.innerHTML = `
+                <div class="flex justify-between text-[10px]">
+                    <strong class="text-brand-700">${globalUser.name} (${globalUser.school})</strong>
+                    <span class="text-slate-400">Baru Saja</span>
+                </div>
+                <p class="text-xs text-slate-700">${text}</p>
+            `;
+            threadsContainer.insertBefore(post, threadsContainer.firstChild);
+            textInput.value = "";
+            showCustomNotification("💬 Komentar terkirim ke Forum Diskusi Garuda Shield!");
+        }
+
+        // GARUDA DEFENSE NETWORK: Audit Report and Security Line
+        function generateInstantAuditReport() {
+            const region = document.getElementById('audit-region').value.trim();
+            const guess = document.getElementById('audit-level-guess').value;
+
+            if (!region) {
+                showCustomNotification("⚠️ Harap masukkan nama wilayah atau sekolah Anda!");
+                return;
+            }
+
+            const reportPanel = document.getElementById('audit-report-panel');
+            reportPanel.classList.remove('hidden');
+
+            const riskNode = document.getElementById('audit-res-risk');
+            const indexNode = document.getElementById('audit-res-index');
+            const descNode = document.getElementById('audit-res-desc');
+
+            if (guess === 'tinggi') {
+                riskNode.textContent = "TINGGI (Rawan)";
+                riskNode.className = "text-danger-500 font-black uppercase";
+                indexNode.textContent = "41%";
+                indexNode.className = "text-danger-500 font-black";
+                descNode.textContent = `Peringatan Kritis untuk daerah ${region}. Teridentifikasi adanya simpul paparan sekunder peredaran di sekitar sekolah. Disarankan kesiswaan berkoordinasi erat dengan BNN setempat untuk menyelenggarakan tes penapisan urin massal preventif dan pengetatan patroli luar pagar.`;
+            } else if (guess === 'sedang') {
+                riskNode.textContent = "SEDANG (Waspada)";
+                riskNode.className = "text-brand-500 font-black uppercase";
+                indexNode.textContent = "68%";
+                indexNode.className = "text-brand-500 font-black";
+                descNode.textContent = `Analisis waspada untuk wilayah ${region}. Sekolah dan lingkungan tinggal terdeteksi memiliki tingkat pergaulan bebas sedang. Diperlukan edukasi asertif pencegahan dini dan penguatan pengawasan orang tua saat jam pulang sekolah.`;
+            } else {
+                riskNode.textContent = "RENDAH (Sehat)";
+                riskNode.className = "text-accent-500 font-black uppercase";
+                indexNode.textContent = "92%";
+                indexNode.className = "text-accent-500 font-black";
+                descNode.textContent = `Selamat! Lingkungan ${region} tergolong bersih dan sehat secara sistematis dari ancaman narkotika. Lanjutkan edukasi sebaya dan pertahankan pertahanan sosial pemuda melalui forum Community Shield.`;
+            }
+
+            document.getElementById('audit-report-time').textContent = new Date().toISOString().split('T')[0];
+            showCustomNotification(`📄 Laporan Audit Ancaman untuk ${region} berhasil dibuat.`);
+        }
+
+        function submitAnonymousReport(event) {
+            event.preventDefault();
+            const subject = document.getElementById('report-subject').value.trim();
+            const desc = document.getElementById('report-desc').value.trim();
+
+            if (!subject || !desc) return;
+
+            const randomID = "BNN-CYBER-" + Math.floor(100000 + Math.random() * 900000);
+            showCustomNotification(`🔒 LAPORAN TERKIRIM SECARA AMAN! Kode Tiket Pelacakan Anda: ${randomID}`);
+            
+            document.getElementById('report-subject').value = "";
+            document.getElementById('report-desc').value = "";
+        }
+
+        // Custom Notification Toast
+        function showCustomNotification(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 z-50 glass-card border border-brand-500 text-slate-800 text-xs font-bold px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-2 animate-bounce bg-white";
+            toast.innerHTML = `<i data-lucide="sparkles" class="text-brand-500 w-4 h-4 flex-shrink-0"></i> <span>${message}</span>`;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        // --- WEBINAR & COMMUNITY INTERACTION LOGICS ---
+        let isWebinarPlaying = false;
+
+        function toggleWebinarPlay() {
+            const icon = document.getElementById('webinar-play-icon');
+            if (isWebinarPlaying) {
+                isWebinarPlaying = false;
+                icon.setAttribute('data-lucide', 'play');
+                showCustomNotification("⏸️ Simulasi Pemutaran Webinar Dijeda.");
+            } else {
+                isWebinarPlaying = true;
+                icon.setAttribute('data-lucide', 'pause');
+                showCustomNotification("▶️ Memulai Simulasi Webinar Edukasi BNN.");
+            }
+            lucide.createIcons();
+        }
+
+        function selectWebinarVideo(title, speaker, placeholderText) {
+            document.getElementById('webinar-video-title').textContent = title;
+            document.getElementById('webinar-video-speaker').textContent = `Pembicara: ${speaker}`;
+            document.getElementById('webinar-video-thumbnail').src = `https://placehold.co/640x360/1e1b4b/ffffff?text=${placeholderText}`;
+            isWebinarPlaying = true;
+            document.getElementById('webinar-play-icon').setAttribute('data-lucide', 'pause');
+            lucide.createIcons();
+            showCustomNotification(`▶️ Membuka Video: ${title}`);
+        }
+
+        // Putra Putri Duta Application Submission System
+        function submitAmbassadorApplication(event) {
+            event.preventDefault();
+            const vision = document.getElementById('amb-vision').value.trim();
+            const scenario = document.getElementById('amb-scenario').value;
+
+            if (!vision) return;
+
+            // Generate card values from globalUser object
+            document.getElementById('amb-card-name').textContent = globalUser.name.toUpperCase();
+            document.getElementById('amb-card-school').textContent = globalUser.school.toUpperCase();
+            
+            const randomCode = "GS-AMB-" + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('amb-card-id').textContent = randomCode;
+
+            // Hide form and display card
+            document.getElementById('ambassador-selection-panel').classList.add('hidden');
+            document.getElementById('ambassador-badge-card').classList.remove('hidden');
+
+            showCustomNotification("🌟 Registrasi Berkas Duta Berhasil! ID Digital Anda Terbit.");
+        }
+
+        function resetAmbassadorApplication() {
+            document.getElementById('amb-vision').value = "";
+            document.getElementById('amb-scenario').selectedIndex = 0;
+
+            document.getElementById('ambassador-badge-card').classList.add('hidden');
+            document.getElementById('ambassador-selection-panel').classList.remove('hidden');
+        }
+
+        // --- NEURO-BIOCHEMICAL SHIELD SYSTEM (CLEAN SCIENCE) ---
+        const brainData = {
+            anxiety: {
+                title: "Regulasi Amigdala & Stabilitas Sistem Serotonin",
+                mechanism: "Kecemasan berlebih diakibatkan oleh kurangnya aktivitas asam amino neurotransmiter GABA dan fluktuasi hormon kortisol. Aktivasi poros usus-otak (gut-brain axis) secara teratur terbukti menyuplai hingga 90% serotonin (hormon penenang alami) tubuh.",
+                diet: [
+                    "Asupan kaya asam amino Triptofan (pisang, almond, biji-bijian) sebagai bahan baku dasar pembuatan Serotonin.",
+                    "Konsumsi serat prebiotik alami guna memicu proliferasi bakteri baik usus pensintesis GABA.",
+                    "Konsumsi air hidrasi yang optimal guna mereduksi pelepasan hormon kortisol stres di kelenjar adrenal."
+                ],
+                action: "Lakukan teknik relaksasi Box Breathing 5-5-5 di modul Recovery Companion dan penuhi nutrisi kaya serat alami."
+            },
+            brainfog: {
+                title: "Pemulihan Lobus Frontal & Konektivitas Sinapsis",
+                mechanism: "Kabut otak (brain fog) dipicu oleh neuro-inflamasi tingkat rendah dan ketidakstabilan kadar glukosa dalam menyuplai energi di prefrontal cortex. Sel saraf membutuhkan kestabilan energi konstan untuk menjaga fokus serta memori jangka pendek.",
+                diet: [
+                    "Konsumsi antioksidan polifenol alami (teh hijau, buah beri) untuk menetralisir stres oksidatif pada sel otak.",
+                    "Gunakan diet karbohidrat kompleks rendah glikemik guna mencegah hipoglikemia reaktif pasca makan.",
+                    "Asupan asam lemak omega-3 (biji rami, minyak ikan) guna merawat membran mielin pembungkus sel saraf."
+                ],
+                action: "Olahraga kardio ringan 15 menit untuk memompa oksigen seluler, serta batasi asupan gula sederhana industri."
+            },
+            impulsive: {
+                title: "Penguatan Prefrontal Cortex Terhadap Pola Craving",
+                mechanism: "Sirkuit dopamin mesolimbik yang terbiasa terstimulasi kepuasan instan (instant gratification) akan melemahkan prefrontal cortex dalam mengambil keputusan asertif. Regulasi asupan asam amino penyeimbang dopamin krusial untuk memblokir dorongan impulsif.",
+                diet: [
+                    "Asupan asam amino L-Tyrosine (susu tinggi kalsium, telur, kedelai) untuk memelihara regulasi sintesis Dopamin yang sehat.",
+                    "Makanan fermentasi alami tanpa gula tambahan untuk mendukung keragaman mikrobiota usus yang meredam sinyal craving.",
+                    "Konsumsi asupan tinggi magnesium (bayam, brokoli) guna memelihara plastisitas sinapsis otak."
+                ],
+                action: "Latih jeda kesadaran 10 detik saat impuls craving timbul, lalu lakukan konsultasi dengan asisten AI Counselor."
+            }
+        };
+
+        const ipwlDatabase = {
+            jakarta: [
+                { name: "Balai Besar Rehabilitasi BNN Lido", address: "Jl. Raya Mayjen H.R. Edi Sukma Km 21, Caringin, Bogor", phone: "(0251) 8221111" },
+                { name: "Klinik Pratama BNNP DKI Jakarta", address: "Gedung Nyi Ageng Serang, Lt. 1, Jl. Rasuna Said, Jakarta Selatan", phone: "(021) 5228181" },
+                { name: "IPWL RSUP Fatmawati", address: "Jl. RS. Fatmawati Raya No. 4, Cilandak, Jakarta Selatan", phone: "(021) 7501524" }
+            ],
+            jabar: [
+                { name: "IPWL RSUP Dr. Hasan Sadikin", address: "Jl. Pasteur No. 38, Pasteur, Kec. Sukajadi, Kota Bandung", phone: "(022) 2034953" },
+                { name: "Klinik Pratama BNNP Jawa Barat", address: "Jl. Cianjur No. 4, Bandung", phone: "(022) 7210450" },
+                { name: "IPWL RS Jiwa Provinsi Jawa Barat", address: "Jl. Kolonel Masturi Km. 7, Cisarua, Kabupaten Bandung Barat", phone: "(022) 2700260" }
+            ],
+            jateng: [
+                { name: "Klinik Pratama BNNP Jawa Tengah", address: "Jl. Madukoro Blok BB No. 1, Semarang", phone: "(024) 76431943" },
+                { name: "IPWL RSUP Dr. Kariadi", address: "Jl. Dr. Sutomo No. 16, Randusari, Semarang Selatan", phone: "(024) 8413993" },
+                { name: "Klinik Rehabilitasi Napza RSUP Dr. Sardjito", address: "Jl. Kesehatan No. 1, Sendowo, Yogyakarta", phone: "(0274) 587333" }
+            ],
+            jatim: [
+                { name: "Klinik Pratama BNNP Jawa Timur", address: "Jl. Ngagel Madya No. 56, Gubeng, Surabaya", phone: "(031) 5022200" },
+                { name: "IPWL RS Jiwa Menur Surabaya", address: "Jl. Raya Menur No. 120, Kertajaya, Gubeng, Surabaya", phone: "(031) 5021634" },
+                { name: "IPWL RSUD Dr. Soetomo", address: "Jl. Mayjen Prof. Dr. Moestopo No. 6-8, Airlangga, Gubeng, Surabaya", phone: "(031) 5501078" }
+            ],
+            luar_jawa: [
+                { name: "Loka Rehabilitasi BNN Kalianda", address: "Jl. Trans Sumatera Km 57, Kalianda, Lampung Selatan", phone: "(0727) 321111" },
+                { name: "Balai Rehabilitasi BNN Baddoka Makassar", address: "Jl. Jenderal M. Jusuf No. 4, Kec. Tamalanrea, Makassar", phone: "(0411) 4721111" },
+                { name: "Loka Rehabilitasi BNN Deli Serdang", address: "Jl. Karya Jasa, Lubuk Pakam, Deli Serdang, Sumatera Utara", phone: "(061) 7951111" }
+            ]
+        };
+
+        function selectBrainTarget(targetKey) {
+            const buttons = document.querySelectorAll('.brain-sel-btn');
+            buttons.forEach(btn => {
+                btn.className = "brain-sel-btn p-3 rounded-xl border border-brand-200 text-left hover:bg-brand-50 transition-all text-xs font-bold";
+            });
+
+            const activeBtn = document.getElementById(`btn-brain-${targetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "brain-sel-btn p-3 rounded-xl border border-brand-200 text-left hover:bg-brand-50 transition-all text-xs font-bold active bg-brand-50 text-brand-700";
+            }
+
+            const data = brainData[targetKey];
+            const displayPanel = document.getElementById('brain-analysis-display');
+
+            displayPanel.innerHTML = `
+                <div class="space-y-3">
+                    <h4 class="font-extrabold text-xs text-brand-700 uppercase tracking-widest">Analisis Neurologis Remaja</h4>
+                    <h5 class="text-sm font-black text-slate-800">${data.title}</h5>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">${data.mechanism}</p>
+                    
+                    <div class="border-t border-brand-200/50 pt-3">
+                        <strong class="text-[10px] uppercase font-black text-slate-500 block mb-2">Pemberian Nutrisi Saraf (Neuro-Nutrition):</strong>
+                        <ul class="text-[11px] text-slate-600 space-y-1.5">
+                            ${data.diet.map(item => `
+                                <li class="flex items-start gap-1.5">
+                                    <i data-lucide="check" class="text-accent-500 w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-brand-100/50 border border-brand-200 p-3 rounded-xl text-[10px] text-brand-800 font-semibold leading-relaxed">
+                        ⚡ <strong>Rekomendasi Tindakan Segera:</strong> ${data.action}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function searchIPWLClinics() {
+            const selectedProvince = document.getElementById('ipwl-province-select').value;
+            const clinics = ipwlDatabase[selectedProvince] || [];
+            const resultsPanel = document.getElementById('ipwl-results-panel');
+
+            resultsPanel.innerHTML = '';
+
+            if (clinics.length === 0) {
+                resultsPanel.innerHTML = `<p class="text-[10px] text-slate-400 italic text-center py-4">Fasilitas tidak ditemukan.</p>`;
+                return;
+            }
+
+            clinics.forEach(clinic => {
+                const card = document.createElement('div');
+                card.className = "p-3 bg-slate-50 border border-brand-100 rounded-xl space-y-1.5 hover:border-brand-200 transition-all";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-xs text-slate-800 max-w-[80%]">${clinic.name}</h4>
+                        <span class="text-[8px] bg-accent-500/10 text-accent-700 font-bold px-1.5 py-0.5 rounded">IPWL</span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 leading-normal"><i data-lucide="map-pin" class="w-3 h-3 inline-block mr-1 text-slate-400"></i>${clinic.address}</p>
+                    <div class="flex justify-between items-center pt-1.5 border-t border-slate-200/50">
+                        <span class="text-[10px] text-slate-600 font-semibold"><i data-lucide="phone" class="w-3 h-3 inline-block mr-1 text-slate-400"></i>${clinic.phone}</span>
+                        <a href="tel:${clinic.phone.replace(/[^0-9]/g, '')}" class="text-[9px] bg-brand-600 hover:bg-brand-700 text-white font-bold px-2 py-1 rounded-md transition-all">Hubungi Klinis</a>
+                    </div>
+                `;
+                resultsPanel.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Initialize defaults
+        window.addEventListener('DOMContentLoaded', () => {
+            selectBrainTarget('anxiety');
+            searchIPWLClinics();
+        });
+
+        // --- GEMINI AI CHAT & LOCAL FALLBACK INTEGRATION ---
+        const apiKey = ""; 
+
+        const localCounselorResponses = {
+            "menolak": "Teknik terbaik menolak ajakan narkoba dari teman sebaya adalah **Penolakan Asertif**. Anda bisa katakan: *'Maaf banget, gua gak bisa pakai begituan. Gua fokus latihan sepak bola/fokus ujian. Tapi kalau lu mau cerita masalah lu, gua siap dengerin.'* Ini menunjukkan Anda menolak pilnya, bukan menolak orangnya.",
+            "koping": "Saat stres berat melanda, hindari pelarian zat beracun. Gunakan teknik **Pernapasan Kotak (Box Breathing)**: Tarik napas 4 detik, tahan 4 detik, hembuskan 4 detik, tahan 4 detik. Lakukan 5 kali. Ini akan menenangkan sistem saraf amigdala otak Anda secara instan tanpa perlu obat.",
+            "bahaya": "Bahaya utama penyalahgunaan narkoba seperti sabu-sabu, ekstasi, dan ganja adalah kerusakan permanen pada **lobus frontal** otak remaja yang mengatur keputusan, emosi, dan konsentrasi. Masa depan akademis hancur, hubungan sosial retak, dan memicu kecemasan berat.",
+            "rehabilitasi": "Jika Anda atau teman Anda sudah telanjur menggunakan narkoba dan ingin sembuh, segera laporkan diri untuk **Rehabilitasi Medis & Sosial**. Sesuai hukum Indonesia, pengguna yang melapor secara sukarela ke institusi wajib lapor (IPWL) atau BNN **tidak akan dipidana**, melainkan dirawat hingga pulih sepenuhnya secara rahasia.",
+            "stres": "Saya sangat memahami perasaan Anda. Stres akademis dan tekanan sosial sering terasa sangat berat. Langkah terbaik adalah mencari teman curhat atau mentor tepercaya di kanal **Community Shield** kami. Membagi beban pikiran Anda adalah langkah pertama yang paling sehat."
+        };
+
+        async function sendChatMessage(event) {
+            event.preventDefault();
+            const inputField = document.getElementById('chat-input');
+            const text = inputField.value.trim();
+            if (!text) return;
+
+            appendChatMessage(text, "user");
+            inputField.value = "";
+
+            const loadingId = appendChatMessage("Konselor AI sedang memikirkan strategi koping...", "bot-loading");
+
+            // Setup system context prompt
+            const systemPrompt = `Anda adalah Garuda Shield AI Counselor, asisten virtual anti-narkoba nasional yang ramah, empati, dan bijaksana. Saat ini Anda sedang berbicara dengan ${globalUser.name} berusia ${globalUser.age} tahun dari sekolah ${globalUser.school}. Anda mendengarkan keluhan stres remaja, memberi teknik koping stres yang sehat (misalnya jurnalisme, meditasi, asertif), mengedukasi tentang bahaya narkotika, serta mengarahkan ke layanan pemulihan/rehabilitasi medis resmi tanpa menghakimi.`;
+
+            try {
+                let responseText = "";
+                if (apiKey) {
+                    responseText = await callCounselorGeminiAPI(text, systemPrompt);
+                } else {
+                    // Smart local fallback simulations
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    responseText = selectLocalCounselorResponse(text);
+                }
+                removeChatMessage(loadingId);
+                appendChatMessage(responseText, "bot");
+            } catch (error) {
+                removeChatMessage(loadingId);
+                appendChatMessage("Maaf sahabat, jaringan konseling aman kami sedang sibuk saat ini. Silakan ulangi keluhan Anda beberapa saat lagi.", "bot-error");
+            }
+        }
+
+        function triggerQuickCoping(questionText) {
+            document.getElementById('chat-input').value = questionText;
+            document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+        }
+
+        function selectLocalCounselorResponse(userQuery) {
+            const query = userQuery.toLowerCase();
+            if (query.includes("tolak") || query.includes("teman") || query.includes("ajak")) {
+                return localCounselorResponses["menolak"];
+            } else if (query.includes("koping") || query.includes("relaksasi") || query.includes("tenang") || query.includes("meditasi")) {
+                return localCounselorResponses["koping"];
+            } else if (query.includes("bahaya") || query.includes("sabu") || query.includes("ganja") || query.includes("ekstasi")) {
+                return localCounselorResponses["bahaya"];
+            } else if (query.includes("rehab") || query.includes("sembuh") || query.includes("bnn") || query.includes("polisi")) {
+                return localCounselorResponses["rehabilitasi"];
+            }
+            return localCounselorResponses["stres"];
+        }
+
+        async function callCounselorGeminiAPI(query, systemInstruction) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            let attempts = 0;
+            let delay = 1000;
+
+            while (attempts < 5) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (generatedText) return generatedText;
+                        throw new Error("Invalid output format");
+                    }
+                } catch (e) {}
+
+                attempts++;
+                if (attempts < 5) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+            throw new Error("Network connection failed after retries");
+        }
+
+        function appendChatMessage(text, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageId = "msg-" + Date.now();
+            const wrapper = document.createElement('div');
+
+            if (sender === "user") {
+                wrapper.className = "flex items-start justify-end space-x-3 text-xs sm:text-sm";
+                wrapper.id = messageId;
+                wrapper.innerHTML = `
+                    <div class="bg-gradient-to-br from-brand-600 to-accent-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-md border border-brand-100 max-w-[85%]">
+                        ${text}
+                    </div>
+                `;
+            } else if (sender === "bot") {
+                wrapper.className = "flex items-start space-x-3 text-xs sm:text-sm max-w-[85%]";
+                wrapper.id = messageId;
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white flex-shrink-0 mt-0.5 shadow-md">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-brand-100 p-3.5 rounded-2xl rounded-tl-none text-slate-700 leading-relaxed shadow-sm">
+                        ${text.replace(/\n/g, '<br>')}
+                    </div>
+                `;
+            } else if (sender === "bot-loading") {
+                wrapper.className = "flex items-start space-x-3 text-xs sm:text-sm max-w-[85%] animate-pulse";
+                wrapper.id = messageId;
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 bg-slate-200 rounded-lg flex items-center justify-center text-slate-500 flex-shrink-0 mt-0.5 border border-brand-100">
+                        <i data-lucide="loader" class="w-4 h-4 animate-spin"></i>
+                    </div>
+                    <div class="bg-slate-100 p-3.5 rounded-2xl rounded-tl-none text-slate-500 border border-slate-200">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                // error
+                wrapper.className = "flex items-start space-x-3 text-xs sm:text-sm max-w-[85%]";
+                wrapper.id = messageId;
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 bg-red-100 border border-red-200 rounded-lg flex items-center justify-center text-red-500 flex-shrink-0 mt-0.5 shadow-sm">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-red-50 p-3.5 rounded-2xl rounded-tl-none text-red-700 border border-red-200 font-semibold">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            lucide.createIcons();
+            return messageId;
+        }
+
+        function removeChatMessage(id) {
+            const msg = document.getElementById(id);
+            if (msg) msg.remove();
+        }
+    </script>
+</body>
+</html>
